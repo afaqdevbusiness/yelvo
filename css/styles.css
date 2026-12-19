@@ -49,7 +49,7 @@ input[type="search"]::-webkit-search-cancel-button { display: none; }
 .wrap { width: min(72rem, calc(100% - 2rem)); margin-inline: auto; }
 
 /* =========================================================
-   HEADER — clean modern floating glass bar (no mac dots)
+   HEADER — clean modern floating glass bar
    ========================================================= */
 .header {
   position: sticky;
@@ -166,7 +166,7 @@ input[type="search"]::-webkit-search-cancel-button { display: none; }
 .nav a:hover::after,
 .nav a:focus-visible::after { transform: scaleX(1); }
 
-/* SEARCH in header — clean, aligned, fits the bar */
+/* SEARCH in header */
 .search {
   margin-left: auto;
   display: none;
@@ -374,7 +374,6 @@ input[type="search"]::-webkit-search-cancel-button { display: none; }
 }
 .panel:hover {
   box-shadow: 0 1px 0 rgb(255 255 255 / 0.8) inset, 0 20px 48px rgb(17 17 17 / 0.08);
-  border-color: color-mix(in srgb, var(--yellow) 40%, var(--line));
   transform: translateY(-2px);
 }
 .panel p { font-weight: 700; padding: 0.45rem 0.4rem 0.7rem; }
@@ -387,10 +386,10 @@ input[type="search"]::-webkit-search-cancel-button { display: none; }
   border-radius: 1rem; padding: 0.7rem; margin-top: 0.45rem;
   transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease, background 220ms ease;
 }
-.row:hover, .card:hover, .cat:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 18px 42px rgb(17 17 17 / 0.10);
-  border-color: color-mix(in srgb, var(--ink) 28%, var(--line));
+.row:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgb(17 17 17 / 0.09);
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
 }
 .row span, .card h3 { min-width: 0; }
 .grow { flex: 1; min-width: 0; }
@@ -430,7 +429,7 @@ input[type="search"]::-webkit-search-cancel-button { display: none; }
 .intro { max-width: 40rem; }
 .grid { display: grid; gap: 1rem; margin-top: 1.6rem; }
 
-/* ---------- 3D BENT GLASS CARDS ---------- */
+/* ---------- 3D BENT GLASS CARDS (hover = clean lift only, no colored ring) ---------- */
 .card, .cat {
   position: relative;
   background: color-mix(in srgb, var(--bg) 68%, transparent);
@@ -454,7 +453,6 @@ input[type="search"]::-webkit-search-cancel-button { display: none; }
     background 280ms ease;
   will-change: transform;
 }
-/* subtle bent top edge */
 .card::before, .cat::before {
   content: "";
   position: absolute;
@@ -473,14 +471,13 @@ input[type="search"]::-webkit-search-cancel-button { display: none; }
 .card:hover, .cat:hover {
   background: color-mix(in srgb, var(--bg) 86%, transparent);
   transform: perspective(900px) rotateX(0deg) translateY(-6px);
+  border-color: color-mix(in srgb, var(--line) 60%, transparent);
   box-shadow:
     0 1px 0 rgb(255 255 255 / 0.9) inset,
     0 -10px 26px rgb(255 255 255 / 0.6) inset,
-    0 26px 54px rgb(17 17 17 / 0.12),
-    0 0 0 1px color-mix(in srgb, var(--yellow) 35%, transparent);
+    0 26px 54px rgb(17 17 17 / 0.12);
 }
 .card:hover::before, .cat:hover::before { opacity: 1; }
-.cat:hover { border-color: var(--ink); }
 
 .tile {
   width: 3rem; height: 3rem; border-radius: 1rem; background: var(--yellow);
@@ -505,8 +502,7 @@ input[type="search"]::-webkit-search-cancel-button { display: none; }
 }
 .card:hover .icon-box, .cat:hover .icon-box {
   transform: scale(1.08);
-  border-color: color-mix(in srgb, var(--yellow) 60%, var(--line));
-  background: color-mix(in srgb, var(--yellow) 14%, var(--bg));
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
 }
 .icon-box img { width: 1.75rem; height: 1.75rem; object-fit: contain; }
 .fallback { background: var(--yellow); font-family: var(--display); font-weight: 800; font-size: 0.85rem; }
