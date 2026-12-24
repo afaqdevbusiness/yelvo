@@ -38,7 +38,8 @@ const icons = {
 
 let query = "";
 let localQuery = "";
-let menuOpen = false;
+let faqQuery = "";
+let faqFilter = "all";
 const broken = new Set();
 
 /* ---------- helpers ---------- */
@@ -112,8 +113,105 @@ function favicon(site) {
 
 function route() {
   const hash = (location.hash || "#/").replace(/^#/, "");
+  if (hash === "/faq") return { page: "faq" };
   const match = hash.match(/^\/c\/([a-z0-9-]+)/);
   return match ? { page: "category", slug: match[1] } : { page: "home" };
+}
+
+/* ---------- FAQ DATA ---------- */
+const faqData = [
+  {
+    cat: "general",
+    catLabel: "General",
+    q: "What is Yelvo?",
+    a: "Yelvo is a curated directory of useful websites for students, job seekers, freelancers, and everyday internet users. Instead of searching across dozens of tabs, you can browse hand-picked tools organized by category in one simple place."
+  },
+  {
+    cat: "general",
+    catLabel: "General",
+    q: "Is Yelvo free to use?",
+    a: "Yes. Browsing, searching, and exploring categories on Yelvo is completely free. Every listed website opens directly in a new tab so you can use it right away."
+  },
+  {
+    cat: "using",
+    catLabel: "Using Yelvo",
+    q: "How do I search for a website?",
+    a: "Use the search bar at the top right or the large search field in the hero section. You can search by website name, category, description keywords, or tags such as jobs, scholarships, AI, programming, or design."
+  },
+  {
+    cat: "using",
+    catLabel: "Using Yelvo",
+    q: "Do I need an account to use Yelvo?",
+    a: "No account is needed. Yelvo works instantly in your browser on desktop, tablet, and mobile devices without sign-up or login."
+  },
+  {
+    cat: "using",
+    catLabel: "Using Yelvo",
+    q: "Can I browse Yelvo on mobile?",
+    a: "Absolutely. The layout, menu, search, and category cards are fully responsive and designed to work smoothly on phones, tablets, and desktops."
+  },
+  {
+    cat: "directory",
+    catLabel: "Directory",
+    q: "How are websites chosen and organized?",
+    a: "Every website is hand-checked for usefulness, reliability, and relevance. Each site is placed into a clear category and tagged so search results stay accurate and easy to scan."
+  },
+  {
+    cat: "directory",
+    catLabel: "Directory",
+    q: "How often is the directory updated?",
+    a: "Yelvo is built to grow continuously. Links are kept in one editable data file, making it easy to add new websites, add categories, and replace outdated resources without redesigning the site."
+  },
+  {
+    cat: "directory",
+    catLabel: "Directory",
+    q: "Can I suggest a website to add?",
+    a: "Yes. If you know a genuinely useful website that fits one of the categories, share it with the developer so it can be reviewed and added to the directory."
+  },
+  {
+    cat: "general",
+    catLabel: "General",
+    q: "Who built Yelvo?",
+    a: `Yelvo was developed by ${data.brand.developer}, co-founder of Andro Nexa.`
+  }
+];
+
+function faqListHTML() {
+  const q = faqQuery.trim().toLowerCase();
+  const filtered = faqData.filter((item) => {
+    const catOk = faqFilter === "all" || item.cat === faqFilter;
+    const hay = `${item.q} ${item.a} ${item.catLabel}`.toLowerCase();
+    return catOk && (!q || hay.includes(q));
+  });
+
+  if (!filtered.length) {
+    return `<div class="faq-empty"><h3>No answers found</h3><p>Try a different keyword or choose another topic above.</p></div>`;
+  }
+
+  return `<div class="faq-grid">${filtered.map((item, i) => {
+    const num = String(i + 1).padStart(2, "0");
+    return `<article class="faq-card" data-cat="${item.cat}">
+      <button class="faq-trigger" type="button" aria-expanded="false">
+        <span class="faq-num">${num}</span>
+        <span class="faq-trigger-main">
+          <span class="faq-cat-pill">${esc(item.catLabel)}</span>
+          <span class="faq-q">${esc(item.q)}</span>
+        </span>
+        <span class="faq-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="faq-panel">
+        <div class="faq-panel-inner">
+          <p>${esc(item.a)}</p>
+        </div>
+      </div>
+    </article>`;
+  }).join("")}</div>`;
+}
+
+function updateFaqList() {
+  const slot = document.getElementById("faq-list-slot");
+  if (!slot) return;
+  slot.innerHTML = faqListHTML();
 }
 
 /* ---------- render helpers ---------- */
@@ -162,12 +260,25 @@ function card(site) {
 
 function header() {
   const links = [
-    ["#/", "Home"],
-    ["#categories", "Explore Categories"],
-    ["#popular", "Popular Websites"],
-    ["#about", "About"],
+    ["#/", "Home", "Search and discover every site"],
+    ["#categories", "Explore Categories", "Browse collections by topic"],
+    ["#popular", "Popular Websites", "Sites students already trust"],
+    ["#about", "About", "Why Yelvo exists"],
+    ["#/faq", "FAQs", "Answers to common questions"],
   ];
-  return `<header class="header"><div class="wrap bar"><a href="#/" data-home="1" aria-label="Yelvo, home">${logo()}</a><nav class="nav" aria-label="Primary">${links.map(([href, label]) => `<a href="${href}">${label}</a>`).join("")}</nav><div class="search">${field("nav-search", query, "Search websites", "Search websites")}</div><button class="icon-btn" type="button" data-focus="hero-search" aria-label="Search websites">${icon("search", 20)}</button><button class="icon-btn menu" type="button" aria-expanded="${menuOpen}" aria-controls="mobile-nav">${menuOpen ? icon("x", 20) : icon("menu", 20)}<span class="sr">${menuOpen ? "Close menu" : "Open menu"}</span></button></div>${menuOpen ? `<nav id="mobile-nav" class="mobile-nav wrap" aria-label="Mobile">${links.map(([href, label]) => `<a href="${href}">${label}</a>`).join("")}</nav>` : ""}</header>`;
+  return `<header class="header">
+    <div class="wrap bar top-controls">
+      <div class="menu-dropdown">
+        <button class="icon-btn menu" type="button" aria-haspopup="true" aria-label="Navigation menu">
+          ${icon("menu", 20)}
+        </button>
+        <nav id="dropdown-nav" class="dropdown-nav" aria-label="Primary">
+          ${links.map(([href, label, desc], i) => `<a class="dropdown-link" style="--i:${i}" href="${href}"><span class="dropdown-link-text"><strong>${label}</strong><span>${desc}</span></span>${icon("right", 16)}</a>`).join("")}
+        </nav>
+      </div>
+      <div class="top-search">${field("nav-search", query, "Search websites", "Search websites")}</div>
+    </div>
+  </header>`;
 }
 
 function footer() {
@@ -191,6 +302,7 @@ function footer() {
           <li><a href="#categories">Categories</a></li>
           <li><a href="#popular">Popular websites</a></li>
           <li><a href="#about">About</a></li>
+          <li><a href="#/faq">FAQs</a></li>
         </ul>
       </div>
       <div>
@@ -222,7 +334,7 @@ function categoryResultsHTML(results, item, localQuery) {
   return `<div class="empty"><h3>No websites found</h3><p>${msg}</p>${localQuery.trim() ? `<button class="btn btn-ink" style="margin-top:1rem" type="button" data-clear="category-search">Clear search</button>` : ""}</div>`;
 }
 
-/* ---------- category card (rich) ---------- */
+/* ---------- category card ---------- */
 function categoryCard(item) {
   const all = data.websites.filter((s) => s.category === item.id);
   const previews = all.slice(0, 3).map((s) => {
@@ -249,15 +361,11 @@ function categoryCard(item) {
 function home() {
   const trimmed = query.trim();
   const results = trimmed ? search(trimmed) : [];
-  const picks = ["LinkedIn Jobs", "Coursera", "ChatGPT", "GitHub"]
-    .map((name) => data.websites.find((site) => site.name === name))
-    .filter(Boolean);
 
   return `<main>
     <section class="wrap hero">
-      <div>
-        <p class="pill eyebrow"><span class="dot"></span></p>
-        <h1 class="display">Every website you need. <span class="mark">All in one place.</span></h1>
+      <div class="hero-content">
+        <h1 class="display display-giant">Every website you need. <span class="mark">All in one place.</span></h1>
         <p class="lede">Discover the best websites for jobs, learning, AI tools, scholarships, freelancing, productivity, and more. Everything organized in one simple place.</p>
         ${field("hero-search", query, "Search jobs, AI, scholarships...", "Search websites, categories, and tags")}
         <div class="actions">
@@ -265,10 +373,6 @@ function home() {
           <a class="btn btn-ghost" href="#popular">Discover websites</a>
         </div>
         <p class="meta"><strong>${data.websites.length}</strong> websites across <strong>${data.categories.length}</strong> categories</p>
-      </div>
-      <div class="panel">
-        <p>Open a useful site</p>
-        ${picks.map((site) => `<a class="row" href="${esc(site.url)}" target="_blank" rel="noopener noreferrer">${siteMark(site)}<span class="grow"><strong class="truncate" style="display:block">${esc(site.name)}</strong><span class="small muted truncate" style="display:block">${esc(categoryName(site.category))}</span></span>${icon("arrow", 16)}<span class="sr">(opens in a new tab)</span></a>`).join("")}
       </div>
     </section>
     <div id="results-slot">${resultsHTML(results, trimmed)}</div>
@@ -291,22 +395,39 @@ function home() {
       <div class="grid three">${data.websites.filter((site) => site.featured).map(card).join("")}</div>
     </section>
     <section class="wrap section" id="about">
-      <div class="about">
-        <div class="about-copy">
-          <p class="kicker">About</p>
-          <h2>Stop searching. Start discovering.</h2>
+      <div class="about-modern">
+        <div class="about-copy-modern">
+          <div class="about-badge-row">
+            <span class="about-badge">About Yelvo</span>
+            <span class="about-meta-pill">${data.websites.length}+ curated links</span>
+          </div>
+          <h2>Stop searching.<br>Start discovering.</h2>
           <p>${esc(data.brand.about)}</p>
-        </div>
-        <aside class="about-dev">
-          <p class="kicker">Developer</p>
-          <div class="dev-profile">
-            <div class="dev-avatar" aria-hidden="true">MA</div>
-            <div class="dev-info">
-              <strong class="dev-name">${esc(data.brand.developer)}</strong>
-              <span class="dev-role">Co-founder of Andro Nexa</span>
+          <div class="about-highlights">
+            <div class="about-stat">
+              <strong>${data.categories.length}</strong>
+              <span>Curated categories</span>
+            </div>
+            <div class="about-stat">
+              <strong>${data.websites.length}+</strong>
+              <span>Hand-checked tools</span>
+            </div>
+            <div class="about-stat">
+              <strong>100%</strong>
+              <span>Free to browse</span>
             </div>
           </div>
-          <p class="dev-note">Yelvo keeps every link in one editable file, so the collection can grow without a redesign.</p>
+        </div>
+        <aside class="about-dev-modern">
+          <div class="dev-card-top">
+            <span class="dev-kicker">Developer</span>
+            <span class="dev-tag">Andro Nexa</span>
+          </div>
+          <div class="dev-card-main">
+            <h3 class="dev-name-modern">${esc(data.brand.developer)}</h3>
+            <p class="dev-role-modern">Co-founder of Andro Nexa</p>
+          </div>
+          <p class="dev-note-modern">Yelvo keeps every link in one editable file, so the collection can grow without a redesign.</p>
         </aside>
       </div>
     </section>
@@ -331,20 +452,64 @@ function categoryPage(slug) {
   </main>`;
 }
 
+function faqPage() {
+  const cats = [
+    ["all", "All questions"],
+    ["general", "General"],
+    ["using", "Using Yelvo"],
+    ["directory", "Directory"]
+  ];
+  return `<main class="wrap faq-page">
+    <a class="back" href="#/">${icon("left", 16)} Back to home</a>
+    <section class="faq-hero">
+      <p class="kicker">Help Center</p>
+      <h1 class="faq-giant">Got <span class="mark">questions?</span></h1>
+      <p class="lede">Everything you need to know about Yelvo, how websites are curated, and how to get the most out of the directory.</p>
+      <div class="faq-search-wrap">${field("faq-search", faqQuery, "Search questions...", "Search FAQs")}</div>
+      <div class="faq-filters" role="tablist" aria-label="FAQ topics">
+        ${cats.map(([id, label]) => `<button class="faq-filter${faqFilter === id ? " is-active" : ""}" type="button" data-faq-cat="${id}">${label}<span>${id === "all" ? faqData.length : faqData.filter(f => f.cat === id).length}</span></button>`).join("")}
+      </div>
+    </section>
+    <section class="faq-stats" aria-label="Yelvo quick facts">
+      <div class="faq-stat-card"><strong>${data.websites.length}+</strong><span>Hand-checked websites</span></div>
+      <div class="faq-stat-card"><strong>${data.categories.length}</strong><span>Curated categories</span></div>
+      <div class="faq-stat-card"><strong>0</strong><span>Accounts or sign-ups needed</span></div>
+    </section>
+    <section class="faq-body">
+      <div id="faq-list-slot">${faqListHTML()}</div>
+    </section>
+    <section class="faq-cta">
+      <div class="faq-cta-copy">
+        <span class="kicker">Still curious?</span>
+        <h2>Jump straight into the directory.</h2>
+      </div>
+      <div class="faq-cta-actions">
+        <a class="btn btn-ink" href="#categories">Explore categories</a>
+        <a class="btn btn-ghost" href="#popular">Popular websites</a>
+      </div>
+    </section>
+  </main>`;
+}
+
 /* ---------- render ---------- */
 function render(focusId) {
   const current = route();
-  document.title = current.page === "category" && category(current.slug)
-    ? `${category(current.slug).name} — Yelvo`
-    : "Yelvo — Every website you need";
+  document.title =
+    current.page === "category" && category(current.slug)
+      ? `${category(current.slug).name} — Yelvo`
+      : current.page === "faq"
+        ? "FAQs — Yelvo"
+        : "Yelvo — Every website you need";
 
   const oldField = focusId ? document.getElementById(focusId) : null;
   const selection = oldField ? oldField.selectionStart : null;
 
-  app.innerHTML =
-    header() +
-    (current.page === "home" ? home() : categoryPage(current.slug)) +
-    footer();
+  let pageHTML = "";
+  if (current.page === "faq") pageHTML = faqPage();
+  else if (current.page === "category") pageHTML = categoryPage(current.slug);
+  else pageHTML = home();
+
+  app.innerHTML = header() + pageHTML + footer();
 
   if (focusId) {
     const f = document.getElementById(focusId);
@@ -401,6 +566,10 @@ app.addEventListener("input", (event) => {
     localQuery = target.value;
     toggleClear(target, target.value);
     debouncedLocalUpdate();
+  } else if (target.id === "faq-search") {
+    faqQuery = target.value;
+    toggleClear(target, target.value);
+    updateFaqList();
   }
 });
 
@@ -410,9 +579,44 @@ app.addEventListener("click", (event) => {
   const clearBtn = target.closest?.("[data-clear]");
   if (clearBtn) {
     const id = clearBtn.dataset.clear;
-    if (id === "category-search") localQuery = "";
-    else query = "";
+    if (id === "category-search") {
+      localQuery = "";
+      render(id);
+      return;
+    }
+    if (id === "faq-search") {
+      faqQuery = "";
+      const input = document.getElementById("faq-search");
+      if (input) {
+        input.value = "";
+        toggleClear(input, "");
+      }
+      updateFaqList();
+      input?.focus();
+      return;
+    }
+    query = "";
     render(id);
+    return;
+  }
+
+  const faqFilterBtn = target.closest?.("[data-faq-cat]");
+  if (faqFilterBtn) {
+    faqFilter = faqFilterBtn.dataset.faqCat;
+    document.querySelectorAll(".faq-filter").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.faqCat === faqFilter);
+    });
+    updateFaqList();
+    return;
+  }
+
+  const faqTrigger = target.closest?.(".faq-trigger");
+  if (faqTrigger) {
+    const card = faqTrigger.closest(".faq-card");
+    if (card) {
+      const open = card.classList.toggle("is-open");
+      faqTrigger.setAttribute("aria-expanded", String(open));
+    }
     return;
   }
 
@@ -433,16 +637,8 @@ app.addEventListener("click", (event) => {
     return;
   }
 
-  const menuBtn = target.closest?.(".menu");
-  if (menuBtn) {
-    menuOpen = !menuOpen;
-    render();
-    return;
-  }
-
   const focusBtn = target.closest?.("[data-focus]");
   if (focusBtn) {
-    menuOpen = false;
     if (route().page !== "home") {
       location.hash = "#/";
       setTimeout(() => document.getElementById("hero-search")?.focus(), 40);
@@ -450,11 +646,6 @@ app.addEventListener("click", (event) => {
     }
     document.getElementById("hero-search")?.focus();
     return;
-  }
-
-  const navLink = target.closest?.(".mobile-nav a, .nav a");
-  if (navLink) {
-    menuOpen = false;
   }
 });
 
@@ -474,8 +665,8 @@ app.addEventListener("error", (event) => {
 
 /* ---------- hashchange + boot ---------- */
 window.addEventListener("hashchange", () => {
-  menuOpen = false;
   if (route().page === "home") localQuery = "";
+  if (route().page === "faq") { faqQuery = ""; faqFilter = "all"; }
   render();
 
   const id = location.hash.replace(/^#/, "");
