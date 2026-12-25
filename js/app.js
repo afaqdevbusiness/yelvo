@@ -154,9 +154,13 @@ function favicon(site) {
   }
 }
 
+/* ---------- ROUTES (separate pages) ---------- */
 function route() {
   const hash = (location.hash || "#/").replace(/^#/, "");
   if (hash === "/faq") return { page: "faq" };
+  if (hash === "/categories") return { page: "categories" };
+  if (hash === "/popular") return { page: "popular" };
+  if (hash === "/about") return { page: "about" };
   const match = hash.match(/^\/c\/([a-z0-9-]+)/);
   return match ? { page: "category", slug: match[1] } : { page: "home" };
 }
@@ -165,10 +169,13 @@ function getRouteKey() {
   const current = route();
   if (current.page === "category") return `category:${current.slug}`;
   if (current.page === "faq") return "faq";
+  if (current.page === "categories") return "categories";
+  if (current.page === "popular") return "popular";
+  if (current.page === "about") return "about";
   return "home";
 }
 
-/* ---------- KINETIC HERO (per-character wave) ---------- */
+/* ---------- KINETIC HERO ---------- */
 function kineticHero(text) {
   let index = 0;
   return text
@@ -331,9 +338,9 @@ function card(site) {
 function header() {
   const links = [
     ["#/", "Home", "Search and discover every site"],
-    ["#categories", "Explore Categories", "Browse collections by topic"],
-    ["#popular", "Popular Websites", "Trusted sites everyone uses"],
-    ["#about", "About", "Why Yelvo exists"],
+    ["#/categories", "Explore Categories", "Browse collections by topic"],
+    ["#/popular", "Popular Websites", "Trusted sites everyone uses"],
+    ["#/about", "About", "Why Yelvo exists"],
     ["#/faq", "FAQs", "Answers to common questions"],
   ];
   return `<header class="header">
@@ -376,9 +383,9 @@ function footer() {
         <h2>Explore</h2>
         <ul>
           <li><a href="#/">Home</a></li>
-          <li><a href="#categories">Categories</a></li>
-          <li><a href="#popular">Popular websites</a></li>
-          <li><a href="#about">About</a></li>
+          <li><a href="#/categories">Categories</a></li>
+          <li><a href="#/popular">Popular websites</a></li>
+          <li><a href="#/about">About</a></li>
           <li><a href="#/faq">FAQs</a></li>
         </ul>
       </div>
@@ -451,75 +458,177 @@ function home() {
         <p class="lede">Discover the best websites for work, learning, AI tools, finance, travel, health, home, and more. Everything organized in one simple place for every internet user.</p>
         ${field("hero-search", query, "Search jobs, AI, tools, travel...", "Search websites, categories, and tags")}
         <div class="actions">
-          <a class="btn btn-ink" href="#categories">Explore categories</a>
-          <a class="btn btn-ghost" href="#popular">Discover websites</a>
+          <a class="btn btn-ink" href="#/categories">Explore categories</a>
+          <a class="btn btn-ghost" href="#/popular">Discover websites</a>
         </div>
         <p class="meta"><strong>${totalSites}</strong> websites across <strong>${data.categories.length}</strong> categories</p>
       </div>
     </section>
+
     <div id="results-slot">${resultsHTML(results, trimmed)}</div>
-    <section class="wrap section" id="categories">
-      <div class="intro">
-        <p class="kicker">Explore categories</p>
-        <h2>Find the kind of site you need</h2>
-        <p class="muted" style="margin-top:0.6rem">${data.categories.length} collections covering everyday life, work, learning, and hobbies.</p>
+
+    <section class="wrap section home-section" id="why-yelvo">
+      <div class="home-intro">
+        <p class="kicker">Why Yelvo</p>
+        <h2>Built for every internet user</h2>
+        <p>Yelvo brings together hand-checked websites for students, job seekers, freelancers, families, and everyday browsing — all in one simple place.</p>
       </div>
-      <div class="grid three">
-        ${data.categories.map(categoryCard).join("")}
+      <div class="home-benefits">
+        <article class="benefit-card">
+          <span class="benefit-icon">${icon("search", 22)}</span>
+          <h3>Instant search</h3>
+          <p>Find websites by name, category, description, or keyword in one search bar.</p>
+        </article>
+        <article class="benefit-card">
+          <span class="benefit-icon">${icon("security", 22)}</span>
+          <h3>Hand-checked links</h3>
+          <p>Every website is reviewed for usefulness, reliability, and relevance before it is added.</p>
+        </article>
+        <article class="benefit-card">
+          <span class="benefit-icon">${icon("learning", 22)}</span>
+          <h3>Made for everyone</h3>
+          <p>Students, professionals, freelancers, families, and everyday users can all find useful tools.</p>
+        </article>
+        <article class="benefit-card">
+          <span class="benefit-icon">${icon("jobs", 22)}</span>
+          <h3>Career & learning</h3>
+          <p>Explore job boards, scholarship portals, courses, and skill-building platforms.</p>
+        </article>
+        <article class="benefit-card">
+          <span class="benefit-icon">${icon("freelancing", 22)}</span>
+          <h3>Work & productivity</h3>
+          <p>Discover tools for freelancing, remote work, design, marketing, and daily productivity.</p>
+        </article>
+        <article class="benefit-card">
+          <span class="benefit-icon">${icon("personal", 22)}</span>
+          <h3>No account needed</h3>
+          <p>Zero sign-ups, zero paywalls. Open Yelvo and visit trusted sites directly in a new tab.</p>
+        </article>
       </div>
     </section>
-    <section class="wrap section" id="popular">
-      <div class="intro">
-        <p class="kicker">Popular websites</p>
-        <h2>Popular sites people already trust</h2>
-        <p class="muted" style="margin-top:0.6rem">A short list of widely used websites. Every card uses the site’s real name and icon.</p>
+
+    <section class="wrap section home-section" id="how-it-works">
+      <div class="home-intro">
+        <p class="kicker">How it works</p>
+        <h2>Find a useful site in seconds</h2>
+        <p>No clutter, no endless tabs. Search, browse a collection, and open the website you need.</p>
       </div>
-      <div class="grid three">${data.websites.filter((site) => site.featured).map(card).join("")}</div>
+      <div class="home-steps">
+        <article class="step-card">
+          <span class="step-num">01</span>
+          <h3>Search or browse categories</h3>
+          <p>Type what you need or open the categories page to explore ${data.categories.length} collections.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num">02</span>
+          <h3>Compare trusted websites</h3>
+          <p>Each card shows the real site name, icon, domain, category, and a short description.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num">03</span>
+          <h3>Open the site directly</h3>
+          <p>Every link opens in a new tab so you can use the website right away without losing your place.</p>
+        </article>
+      </div>
     </section>
-    <section class="wrap section" id="about">
-      <div class="about-modern">
-        <div class="about-copy-modern">
-          <div class="about-badge-row">
-            <span class="about-badge">About Yelvo</span>
-            <span class="about-meta-pill">${totalSites}+ curated links</span>
+
+    <section class="wrap section home-section" id="start-exploring">
+      <div class="home-cta-band">
+        <div>
+          <p class="kicker">Start exploring</p>
+          <h2>Ready to discover your next favorite website?</h2>
+          <p>Browse ${data.categories.length} categories or jump straight into popular picks chosen for everyday use.</p>
+        </div>
+        <div class="home-cta-actions">
+          <a class="btn btn-ink" href="#/categories">Explore categories</a>
+          <a class="btn btn-ghost" href="#/popular">Popular websites</a>
+        </div>
+      </div>
+    </section>
+  </main>`;
+}
+
+function categoriesPage() {
+  const totalSites = data.websites.length;
+  return `<main class="wrap section category-page page-standalone">
+    <div class="category-hero">
+      <p class="kicker">Explore</p>
+      <h1 class="display category-giant">Explore Categories</h1>
+      <p class="lede">Browse ${data.categories.length} curated collections covering work, learning, health, home, hobbies, and everyday life.</p>
+      <p class="category-meta"><strong>${data.categories.length}</strong> categories · <strong>${totalSites}</strong> hand-checked websites</p>
+    </div>
+    <div class="grid three">
+      ${data.categories.map(categoryCard).join("")}
+    </div>
+  </main>`;
+}
+
+function popularPage() {
+  const featured = data.websites.filter((site) => site.featured);
+  return `<main class="wrap section category-page page-standalone">
+    <div class="category-hero">
+      <p class="kicker">Popular</p>
+      <h1 class="display category-giant">Popular Websites</h1>
+      <p class="lede">A short list of widely used websites people already trust. Every card uses the site’s real name and icon.</p>
+      <p class="category-meta"><strong>${featured.length}</strong> featured websites</p>
+    </div>
+    <div class="grid three">
+      ${featured.map(card).join("")}
+    </div>
+  </main>`;
+}
+
+function aboutPage() {
+  const totalSites = data.websites.length;
+  return `<main class="wrap section category-page page-standalone">
+    <div class="category-hero">
+      <p class="kicker">About Yelvo</p>
+      <h1 class="display category-giant">About Yelvo</h1>
+      <p class="lede">Yelvo keeps every useful link in one editable file, so the collection can grow without a redesign.</p>
+      <p class="category-meta"><strong>${totalSites}+</strong> curated links · <strong>${data.categories.length}</strong> categories</p>
+    </div>
+    <div class="about-modern">
+      <div class="about-copy-modern center-copy">
+        <div class="about-badge-row">
+          <span class="about-badge">About Yelvo</span>
+          <span class="about-meta-pill">${totalSites}+ curated links</span>
+        </div>
+        <h2>Stop searching.<br>Start discovering.</h2>
+        <p>${esc(data.brand.about)}</p>
+        <div class="about-highlights">
+          <div class="about-stat">
+            <strong>${data.categories.length}</strong>
+            <span>Curated categories</span>
           </div>
-          <h2>Stop searching.<br>Start discovering.</h2>
-          <p>${esc(data.brand.about)}</p>
-          <div class="about-highlights">
-            <div class="about-stat">
-              <strong>${data.categories.length}</strong>
-              <span>Curated categories</span>
-            </div>
-            <div class="about-stat">
-              <strong>${totalSites}+</strong>
-              <span>Hand-checked tools</span>
-            </div>
-            <div class="about-stat">
-              <strong>100%</strong>
-              <span>Free to browse</span>
-            </div>
+          <div class="about-stat">
+            <strong>${totalSites}+</strong>
+            <span>Hand-checked tools</span>
+          </div>
+          <div class="about-stat">
+            <strong>100%</strong>
+            <span>Free to browse</span>
           </div>
         </div>
-        <aside class="about-dev-modern">
-          <div class="dev-card-top">
-            <span class="dev-kicker">Developer</span>
-            <span class="dev-tag">Andro Nexa</span>
-          </div>
-          <div class="dev-card-main">
-            <h3 class="dev-name-modern">${esc(data.brand.developer)}</h3>
-            <p class="dev-role-modern">Co-founder of Andro Nexa</p>
-          </div>
-          <p class="dev-note-modern">Yelvo keeps every link in one editable file, so the collection can grow without a redesign.</p>
-        </aside>
       </div>
-    </section>
+      <aside class="about-dev-modern">
+        <div class="dev-card-top">
+          <span class="dev-kicker">Developer</span>
+          <span class="dev-tag">Andro Nexa</span>
+        </div>
+        <div class="dev-card-main">
+          <h3 class="dev-name-modern">${esc(data.brand.developer)}</h3>
+          <p class="dev-role-modern">Co-founder of Andro Nexa</p>
+        </div>
+        <p class="dev-note-modern">Yelvo keeps every link in one editable file, so the collection can grow without a redesign.</p>
+      </aside>
+    </div>
   </main>`;
 }
 
 function categoryPage(slug) {
   const item = category(slug);
   if (!item) {
-    return `<main class="wrap section category-page">
+    return `<main class="wrap section category-page page-standalone">
       <div class="category-hero">
         <a class="back category-back" href="#/">${icon("left", 16)} Back to home</a>
         <p class="kicker">Category</p>
@@ -532,7 +641,7 @@ function categoryPage(slug) {
   const results = search(localQuery, item.id);
   const total = count(item.id);
   const label = total === 1 ? "website" : "websites";
-  return `<main class="wrap section category-page">
+  return `<main class="wrap section category-page page-standalone">
     <div class="category-hero">
       <a class="back category-back" href="#/">${icon("left", 16)} Back to home</a>
       <p class="kicker">Category</p>
@@ -579,8 +688,8 @@ function faqPage() {
         <h2>Jump straight into the directory.</h2>
       </div>
       <div class="faq-cta-actions">
-        <a class="btn btn-ink" href="#categories">Explore categories</a>
-        <a class="btn btn-ghost" href="#popular">Popular websites</a>
+        <a class="btn btn-ink" href="#/categories">Explore categories</a>
+        <a class="btn btn-ghost" href="#/popular">Popular websites</a>
       </div>
     </section>
   </main>`;
@@ -594,13 +703,22 @@ function render(focusId, isRouteChange) {
       ? `${category(current.slug).name} — Yelvo`
       : current.page === "faq"
         ? "FAQs — Yelvo"
-        : "Yelvo — Every website you need";
+        : current.page === "categories"
+          ? "Categories — Yelvo"
+          : current.page === "popular"
+            ? "Popular Websites — Yelvo"
+            : current.page === "about"
+              ? "About — Yelvo"
+              : "Yelvo — Every website you need";
 
   const oldField = focusId ? document.getElementById(focusId) : null;
   const selection = oldField ? oldField.selectionStart : null;
 
   let pageHTML = "";
   if (current.page === "faq") pageHTML = faqPage();
+  else if (current.page === "categories") pageHTML = categoriesPage();
+  else if (current.page === "popular") pageHTML = popularPage();
+  else if (current.page === "about") pageHTML = aboutPage();
   else if (current.page === "category") pageHTML = categoryPage(current.slug);
   else pageHTML = home();
 
@@ -780,10 +898,7 @@ window.addEventListener("hashchange", () => {
 
   if (isRouteChange) {
     lastRouteKey = nextKey;
-    if (nextKey === "home" || nextKey === "faq" || nextKey.startsWith("category:")) {
-      localQuery = "";
-    }
-
+    localQuery = "";
     render(null, true);
 
     if (h && !h.startsWith("#/") && h.length > 1) {
