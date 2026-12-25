@@ -910,7 +910,13 @@ section,
   margin: 0 auto 1.4rem !important;
   padding-bottom: 0.08em;
   text-align: center;
-  color: var(--ink, #111111);
+  background: linear-gradient(180deg, #000000 0%, #3a3a3a 55%, #8c8c8c 100%);
+  background-size: 100% 1.06em;
+  background-repeat: repeat-y;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
   text-wrap: wrap;
   overflow: visible;
 }
@@ -918,11 +924,16 @@ section,
 .display-giant .mark {
   display: inline-block;
   max-width: 100%;
-  background: var(--yellow, #f5c400);
-  color: var(--ink, #111111);
-  padding: 0.04em 0.12em 0.07em;
-  margin-top: 0.04em;
-  border-radius: 0.08em;
+  background: linear-gradient(180deg, #000000 0%, #3a3a3a 55%, #8c8c8c 100%);
+  background-size: 100% 1.06em;
+  background-repeat: repeat-y;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
   line-height: 1.06;
