@@ -12,15 +12,19 @@
     <!-- Favicon -->
     <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
 
-    <!-- Google Fonts: Inter (body) + Space Grotesk (UI) + Anton (giant hero poster font) -->
+    <!-- Google Fonts: Inter (body) + Space Grotesk (UI) + Anton (giant poster headings) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Main CSS -->
+    <!-- Base CSS -->
     <link rel="stylesheet" href="./css/styles.css">
-    <!-- Enhancements: gradient background, blur, display font, scroll perf -->
+
+    <!-- Enhancement CSS: loaded after styles.css so it overrides safely -->
     <link rel="stylesheet" href="./css/enhancements.css">
+
+    <!-- Transitions CSS: smooth page + card tap animations (loaded last) -->
+    <link rel="stylesheet" href="./css/transitions.css">
 
 </head>
 <body>
@@ -30,8 +34,10 @@
 
     <!-- Website Data -->
     <script src="./js/data.js"></script>
+
     <!-- Extra Categories + Websites (merged into window.YELVO) -->
     <script src="./js/data-extra.js"></script>
+
     <!-- Main JavaScript -->
     <script src="./js/app.js"></script>
 

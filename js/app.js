@@ -2,6 +2,7 @@ const data = window.YELVO;
 const app = document.querySelector("#app");
 
 const icons = {
+  /* ---------- existing 26 category icons ---------- */
   jobs: '<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>',
   scholarships: '<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',
   learning: '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
@@ -28,6 +29,30 @@ const icons = {
   music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
   news: '<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/>',
   govt: '<line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/>',
+
+  /* ---------- 20 new category icons ---------- */
+  writing: '<path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+  data: '<path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>',
+  science: '<path d="M9 3h6"/><path d="M10 3v6L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9V3"/><path d="M8 14h8"/>',
+  environment: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+  business: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+  remote: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/>',
+  parenting: '<path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2-2 2c-.8 0-1.5-.4-1.5-1"/>',
+  pets: '<circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/>',
+  fashion: '<path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>',
+  arts: '<circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>',
+  home: '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
+  realestate: '<path d="M2 20h20"/><path d="M4 20V8l8-6 8 6v12"/><path d="M9 20v-6h6v6"/>',
+  auto: '<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>',
+  garden: '<path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><path d="M12 2a3 3 0 0 1 3 3v2a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3Z"/>',
+  podcast: '<circle cx="12" cy="11" r="1"/><path d="M11 17a1 1 0 0 1 2 0c0 .5-.34 2.4-1 3.5-.66-1.1-1-3-1-3.5Z"/><path d="M12 3a9 9 0 0 0-9 9v2a9 9 0 0 0 3 6.7"/><path d="M12 3a9 9 0 0 1 9 9v2a9 9 0 0 1-3 6.7"/><circle cx="12" cy="11" r="4"/>',
+  streaming: '<polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/>',
+  social: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>',
+  volunteer: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>',
+  personal: '<path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm0 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4Z"/><path d="M12 12a4 4 0 0 0 4-4 4 4 0 0 0-4-4 4 4 0 0 0-4 4 4 4 0 0 0 4 4Z"/>',
+  gamedev: '<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4"/><path d="M8 10v4"/><path d="M15 13h.01"/><path d="M18 11h.01"/>',
+
+  /* ---------- utility icons ---------- */
   search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.34-4.34"/>',
   arrow: '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',
   right: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
@@ -40,6 +65,7 @@ let query = "";
 let localQuery = "";
 let faqQuery = "";
 let faqFilter = "all";
+let lastRouteKey = null;
 const broken = new Set();
 
 /* ---------- helpers ---------- */
@@ -116,6 +142,13 @@ function route() {
   if (hash === "/faq") return { page: "faq" };
   const match = hash.match(/^\/c\/([a-z0-9-]+)/);
   return match ? { page: "category", slug: match[1] } : { page: "home" };
+}
+
+function getRouteKey() {
+  const current = route();
+  if (current.page === "category") return `category:${current.slug}`;
+  if (current.page === "faq") return "faq";
+  return "home";
 }
 
 /* ---------- FAQ DATA ---------- */
@@ -226,33 +259,34 @@ function field(id, value, placeholder, label) {
 function siteMark(site) {
   const src = favicon(site);
   if (!src || broken.has(site.url)) {
-    return `<span class="fallback" aria-hidden="true">${esc(initials(site.name))}</span>`;
+    return `<span class="fallback card-fallback" aria-hidden="true">${esc(initials(site.name))}</span>`;
   }
-  return `<span class="icon-box"><img src="${esc(src)}" alt="" width="64" height="64" loading="lazy" decoding="async" data-site="${esc(site.url)}" referrerpolicy="no-referrer"></span>`;
+  return `<span class="icon-box card-icon-box"><img src="${esc(src)}" alt="" width="64" height="64" loading="lazy" decoding="async" data-site="${esc(site.url)}" referrerpolicy="no-referrer"></span>`;
 }
 
 function card(site) {
   const domain = getDomain(site.url);
-  const tags = (site.tags || []).slice(0, 4);
-  return `<article class="card">
-    <div class="head">
+  const catLabel = categoryName(site.category);
+  return `<article class="card modern-card">
+    <div class="card-glow" aria-hidden="true"></div>
+    <div class="card-top">
       ${siteMark(site)}
-      <div class="grow">
-        <div class="title-row">
-          <h3>${esc(site.name)}</h3>
-          ${site.featured ? '<span class="badge">Popular</span>' : ""}
-        </div>
-        <p class="small muted">${esc(categoryName(site.category))}</p>
+      <div class="card-top-right">
+        ${site.featured ? '<span class="badge card-badge">Popular</span>' : ""}
+        <span class="card-domain-pill">${esc(domain)}</span>
       </div>
     </div>
-    <p class="card-desc">${esc(site.description)}</p>
-    ${tags.length ? `<div class="card-tags">${tags.map((t) => `<span class="card-tag">#${esc(t)}</span>`).join("")}</div>` : ""}
-    <a class="btn btn-ink card-btn" href="${esc(site.url)}" target="_blank" rel="noopener noreferrer">
-      <span class="card-btn-text">
-        <span class="card-btn-label">Visit ${esc(site.name)}</span>
-        <span class="card-btn-url">${esc(domain)}</span>
+    <div class="card-body">
+      <span class="card-cat-pill">${esc(catLabel)}</span>
+      <h3 class="card-title">${esc(site.name)}</h3>
+      <p class="card-desc">${esc(site.description)}</p>
+    </div>
+    <a class="card-cta" href="${esc(site.url)}" target="_blank" rel="noopener noreferrer">
+      <span class="card-cta-text">
+        <span class="card-cta-label">Visit ${esc(site.name)}</span>
+        <span class="card-cta-sub">${esc(domain)}</span>
       </span>
-      ${icon("arrow", 16)}
+      <span class="card-cta-icon">${icon("arrow", 16)}</span>
       <span class="sr">(opens in a new tab)</span>
     </a>
   </article>`;
@@ -283,6 +317,7 @@ function header() {
 
 function footer() {
   const year = new Date().getFullYear();
+  const totalSites = data.websites.length;
   return `<footer class="footer">
     <div class="wrap foot">
       <div class="foot-brand">
@@ -290,7 +325,7 @@ function footer() {
         <p class="muted small foot-tagline">A curated directory of useful websites for students, job seekers, and freelancers.</p>
         <p class="small foot-about">Yelvo brings together carefully chosen tools, platforms, and resources so you can spend less time searching and more time doing. Every link is hand-checked, organised by category, and updated as the web evolves — from job boards and scholarship portals to AI assistants and developer tools.</p>
         <ul class="foot-stats">
-          <li><strong>${data.websites.length}+</strong><span>Websites</span></li>
+          <li><strong>${totalSites}+</strong><span>Websites</span></li>
           <li><strong>${data.categories.length}</strong><span>Categories</span></li>
           <li><strong>100%</strong><span>Hand-picked</span></li>
         </ul>
@@ -334,7 +369,7 @@ function categoryResultsHTML(results, item, localQuery) {
   return `<div class="empty"><h3>No websites found</h3><p>${msg}</p>${localQuery.trim() ? `<button class="btn btn-ink" style="margin-top:1rem" type="button" data-clear="category-search">Clear search</button>` : ""}</div>`;
 }
 
-/* ---------- category card ---------- */
+/* ---------- MODERN CATEGORY CARD ---------- */
 function categoryCard(item) {
   const all = data.websites.filter((s) => s.category === item.id);
   const previews = all.slice(0, 3).map((s) => {
@@ -342,8 +377,12 @@ function categoryCard(item) {
     return `<span class="cat-chip">${esc(name)}</span>`;
   }).join("");
 
-  return `<a class="cat" href="#/c/${item.id}">
-    <span class="tile">${icon(item.id, 24)}</span>
+  return `<a class="cat modern-cat" href="#/c/${item.id}">
+    <div class="cat-glow" aria-hidden="true"></div>
+    <div class="cat-top">
+      <span class="tile">${icon(item.id, 24)}</span>
+      <span class="cat-count-pill">${all.length} sites</span>
+    </div>
     <h3>${esc(item.name)}</h3>
     <p>${esc(item.description)}</p>
     ${previews ? `<div class="cat-preview">
@@ -351,7 +390,7 @@ function categoryCard(item) {
       <div class="cat-chips">${previews}</div>
     </div>` : ""}
     <span class="cat-foot">
-      <span>${all.length} websites</span>
+      <span>Explore collection</span>
       ${icon("right", 16)}
     </span>
   </a>`;
@@ -361,6 +400,7 @@ function categoryCard(item) {
 function home() {
   const trimmed = query.trim();
   const results = trimmed ? search(trimmed) : [];
+  const totalSites = data.websites.length;
 
   return `<main>
     <section class="wrap hero">
@@ -372,7 +412,7 @@ function home() {
           <a class="btn btn-ink" href="#categories">Explore categories</a>
           <a class="btn btn-ghost" href="#popular">Discover websites</a>
         </div>
-        <p class="meta"><strong>${data.websites.length}</strong> websites across <strong>${data.categories.length}</strong> categories</p>
+        <p class="meta"><strong>${totalSites}</strong> websites across <strong>${data.categories.length}</strong> categories</p>
       </div>
     </section>
     <div id="results-slot">${resultsHTML(results, trimmed)}</div>
@@ -399,7 +439,7 @@ function home() {
         <div class="about-copy-modern">
           <div class="about-badge-row">
             <span class="about-badge">About Yelvo</span>
-            <span class="about-meta-pill">${data.websites.length}+ curated links</span>
+            <span class="about-meta-pill">${totalSites}+ curated links</span>
           </div>
           <h2>Stop searching.<br>Start discovering.</h2>
           <p>${esc(data.brand.about)}</p>
@@ -409,7 +449,7 @@ function home() {
               <span>Curated categories</span>
             </div>
             <div class="about-stat">
-              <strong>${data.websites.length}+</strong>
+              <strong>${totalSites}+</strong>
               <span>Hand-checked tools</span>
             </div>
             <div class="about-stat">
@@ -437,18 +477,31 @@ function home() {
 function categoryPage(slug) {
   const item = category(slug);
   if (!item) {
-    return `<main class="wrap section" style="text-align:center"><h1>Category not found</h1><p class="muted" style="margin-top:0.6rem">That collection is not in the Yelvo directory.</p><p style="margin-top:1rem"><a class="btn btn-ink" href="#/">Back to home</a></p></main>`;
+    return `<main class="wrap section category-page">
+      <div class="category-hero">
+        <a class="back category-back" href="#/">${icon("left", 16)} Back to home</a>
+        <p class="kicker">Category</p>
+        <h1 class="display category-giant">Category not found</h1>
+        <p class="lede">That collection is not in the Yelvo directory.</p>
+        <p style="margin-top:1.5rem"><a class="btn btn-ink" href="#/">Back to home</a></p>
+      </div>
+    </main>`;
   }
   const results = search(localQuery, item.id);
   const total = count(item.id);
-  return `<main class="wrap section">
-    <a class="back" href="#/">${icon("left", 16)} Back to home</a>
-    <p class="kicker" style="margin-top:1.2rem">Category</p>
-    <h1 class="display" style="font-size:clamp(2rem,5vw,3.2rem);max-width:16ch">${esc(item.name)}</h1>
-    <p class="lede">${esc(item.description)}</p>
-    <p class="meta">${total} ${total === 1 ? "website" : "websites"} in this collection</p>
-    ${field("category-search", localQuery, `Search in ${item.name}`, `Search within ${item.name}`)}
-    <div style="margin-top:1.5rem" aria-live="polite" id="category-slot">${categoryResultsHTML(results, item, localQuery)}</div>
+  const label = total === 1 ? "website" : "websites";
+  return `<main class="wrap section category-page">
+    <div class="category-hero">
+      <a class="back category-back" href="#/">${icon("left", 16)} Back to home</a>
+      <p class="kicker">Category</p>
+      <h1 class="display category-giant">${esc(item.name)}</h1>
+      <p class="lede">${esc(item.description)}</p>
+      <p class="category-meta"><strong>${total}</strong> ${label} in this collection</p>
+      <div class="category-search-wrap">
+        ${field("category-search", localQuery, `Search in ${item.name}`, `Search within ${item.name}`)}
+      </div>
+    </div>
+    <div class="category-body" aria-live="polite" id="category-slot">${categoryResultsHTML(results, item, localQuery)}</div>
   </main>`;
 }
 
@@ -492,7 +545,7 @@ function faqPage() {
 }
 
 /* ---------- render ---------- */
-function render(focusId) {
+function render(focusId, isRouteChange) {
   const current = route();
   document.title =
     current.page === "category" && category(current.slug)
@@ -511,6 +564,18 @@ function render(focusId) {
 
   app.innerHTML = header() + pageHTML + footer();
 
+  /* Reset scroll synchronously before paint so the new page starts at top */
+  if (isRouteChange) {
+    window.scrollTo(0, 0);
+  }
+
+  /* Stagger cards only during fresh page enter, not during search typing */
+  const main = app.querySelector("main");
+  if (main && isRouteChange) {
+    main.classList.add("page-enter");
+    window.setTimeout(() => main.classList.remove("page-enter"), 420);
+  }
+
   if (focusId) {
     const f = document.getElementById(focusId);
     if (f) {
@@ -527,7 +592,7 @@ const debouncedResultsUpdate = debounce(() => {
   const trimmed = query.trim();
   const results = trimmed ? search(trimmed) : [];
   slot.innerHTML = resultsHTML(results, trimmed);
-}, 150);
+}, 120);
 
 const debouncedLocalUpdate = debounce(() => {
   const slot = document.getElementById("category-slot");
@@ -538,145 +603,170 @@ const debouncedLocalUpdate = debounce(() => {
   if (!item) return;
   const results = search(localQuery, item.id);
   slot.innerHTML = categoryResultsHTML(results, item, localQuery);
-}, 150);
+}, 120);
 
 /* ---------- one-time delegation ---------- */
-function toggleClear(container, value) {
-  const btn = container?.parentElement?.querySelector(".clear");
+function toggleClear(fieldEl, value) {
+  const btn = fieldEl?.querySelector(".clear");
   if (btn) btn.hidden = !value;
 }
+
+function syncSearchInputs(value, exceptId) {
+  ["nav-search", "hero-search"].forEach((id) => {
+    if (id === exceptId) return;
+    const el = document.getElementById(id);
+    if (el && el.value !== value) {
+      el.value = value;
+      toggleClear(el.parentElement, value);
+    }
+  });
+}
+
+/* ---------- TAP RIPPLE ---------- */
+const rippleTargets = ".card, .cat, .btn, .faq-card, .faq-filter, .dropdown-link, .category-back, .back, .icon-btn, .card-cta";
+
+app.addEventListener("pointerdown", (event) => {
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const target = event.target.closest(rippleTargets);
+  if (!target) return;
+
+  const rect = target.getBoundingClientRect();
+  const size = Math.max(rect.width, rect.height) * 1.35;
+  const x = event.clientX - rect.left;
+  const y = event.clientY - rect.top;
+
+  const ripple = document.createElement("span");
+  ripple.className = "tap-ripple";
+  ripple.style.setProperty("--ripple-x", `${x}px`);
+  ripple.style.setProperty("--ripple-y", `${y}px`);
+  ripple.style.setProperty("--ripple-size", `${size}px`);
+
+  target.appendChild(ripple);
+  ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+  setTimeout(() => { if (ripple.isConnected) ripple.remove(); }, 450);
+}, { passive: true });
 
 app.addEventListener("input", (event) => {
   const target = event.target;
   if (!target || target.tagName !== "INPUT") return;
 
-  if (target.id === "hero-search") {
+  const id = target.id;
+  if (id === "nav-search" || id === "hero-search") {
     query = target.value;
-    toggleClear(target, target.value);
+    syncSearchInputs(query, id);
+    toggleClear(target.parentElement, query);
     debouncedResultsUpdate();
-  } else if (target.id === "nav-search") {
-    query = target.value;
-    toggleClear(target, target.value);
-    if (route().page !== "home") {
-      location.hash = "#/";
-    } else {
-      debouncedResultsUpdate();
-    }
-  } else if (target.id === "category-search") {
+  } else if (id === "category-search") {
     localQuery = target.value;
-    toggleClear(target, target.value);
+    toggleClear(target.parentElement, localQuery);
     debouncedLocalUpdate();
-  } else if (target.id === "faq-search") {
+  } else if (id === "faq-search") {
     faqQuery = target.value;
-    toggleClear(target, target.value);
+    toggleClear(target.parentElement, faqQuery);
     updateFaqList();
   }
 });
 
 app.addEventListener("click", (event) => {
-  const target = event.target;
-
-  const clearBtn = target.closest?.("[data-clear]");
+  const clearBtn = event.target.closest("[data-clear]");
   if (clearBtn) {
-    const id = clearBtn.dataset.clear;
-    if (id === "category-search") {
-      localQuery = "";
-      render(id);
-      return;
-    }
-    if (id === "faq-search") {
-      faqQuery = "";
-      const input = document.getElementById("faq-search");
-      if (input) {
-        input.value = "";
-        toggleClear(input, "");
+    const inputId = clearBtn.dataset.clear;
+    const input = document.getElementById(inputId);
+    if (input) {
+      input.value = "";
+      if (inputId === "nav-search" || inputId === "hero-search") {
+        query = "";
+        syncSearchInputs("", inputId);
+        debouncedResultsUpdate();
+      } else if (inputId === "category-search") {
+        localQuery = "";
+        debouncedLocalUpdate();
+      } else if (inputId === "faq-search") {
+        faqQuery = "";
+        updateFaqList();
       }
-      updateFaqList();
-      input?.focus();
-      return;
+      clearBtn.hidden = true;
+      input.focus();
     }
-    query = "";
-    render(id);
     return;
   }
 
-  const faqFilterBtn = target.closest?.("[data-faq-cat]");
-  if (faqFilterBtn) {
-    faqFilter = faqFilterBtn.dataset.faqCat;
-    document.querySelectorAll(".faq-filter").forEach((btn) => {
-      btn.classList.toggle("is-active", btn.dataset.faqCat === faqFilter);
+  const filterBtn = event.target.closest("[data-faq-cat]");
+  if (filterBtn) {
+    faqFilter = filterBtn.dataset.faqCat;
+    app.querySelectorAll("[data-faq-cat]").forEach((b) => {
+      b.classList.toggle("is-active", b.dataset.faqCat === faqFilter);
     });
     updateFaqList();
     return;
   }
 
-  const faqTrigger = target.closest?.(".faq-trigger");
-  if (faqTrigger) {
-    const card = faqTrigger.closest(".faq-card");
-    if (card) {
-      const open = card.classList.toggle("is-open");
-      faqTrigger.setAttribute("aria-expanded", String(open));
+  const trigger = event.target.closest(".faq-trigger");
+  if (trigger) {
+    const cardEl = trigger.closest(".faq-card");
+    if (cardEl) {
+      const isOpen = cardEl.classList.toggle("is-open");
+      trigger.setAttribute("aria-expanded", isOpen ? "true" : "false");
     }
     return;
   }
 
-  const homeLink = target.closest?.("[data-home]");
-  if (homeLink) {
-    query = "";
-    if ((location.hash === "" || location.hash === "#/" || location.hash === "#") && route().page === "home") {
-      render();
-    }
-    return;
-  }
-
-  const catLink = target.closest?.(".cat");
+  /* Reset local category search when leaving via category link — no scroll jump */
+  const catLink = event.target.closest('a[href^="#/c/"]');
   if (catLink) {
-    query = "";
     localQuery = "";
-    requestAnimationFrame(() => window.scrollTo(0, 0));
-    return;
-  }
-
-  const focusBtn = target.closest?.("[data-focus]");
-  if (focusBtn) {
-    if (route().page !== "home") {
-      location.hash = "#/";
-      setTimeout(() => document.getElementById("hero-search")?.focus(), 40);
-      return;
-    }
-    document.getElementById("hero-search")?.focus();
-    return;
   }
 });
 
-/* Image errors — replace in place, no full re-render */
 app.addEventListener("error", (event) => {
   const img = event.target;
   if (!img || img.tagName !== "IMG" || !img.dataset.site) return;
   broken.add(img.dataset.site);
   const box = img.closest(".icon-box");
-  if (!box) return;
-  const name =
-    img.closest(".row")?.querySelector("strong")?.textContent ||
-    img.closest(".card")?.querySelector("h3")?.textContent ||
-    "";
-  box.outerHTML = `<span class="fallback" aria-hidden="true">${esc(initials(name))}</span>`;
+  if (box) {
+    const cardEl = box.closest(".card");
+    const name = cardEl?.querySelector("h3")?.textContent || "";
+    const fb = document.createElement("span");
+    fb.className = "fallback card-fallback";
+    fb.setAttribute("aria-hidden", "true");
+    fb.textContent = initials(name);
+    box.replaceWith(fb);
+  }
 }, true);
 
-/* ---------- hashchange + boot ---------- */
 window.addEventListener("hashchange", () => {
-  if (route().page === "home") localQuery = "";
-  if (route().page === "faq") { faqQuery = ""; faqFilter = "all"; }
-  render();
+  const h = location.hash || "#/";
+  const nextKey = getRouteKey();
+  const isRouteChange = nextKey !== lastRouteKey;
 
-  const id = location.hash.replace(/^#/, "");
-  const isAnchor = id && !id.startsWith("/") && document.getElementById(id);
+  if (isRouteChange) {
+    lastRouteKey = nextKey;
+    if (nextKey === "home" || nextKey === "faq" || nextKey.startsWith("category:")) {
+      localQuery = "";
+    }
 
-  if (isAnchor) {
-    requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
+    render(null, true);
+
+    if (h && !h.startsWith("#/") && h.length > 1) {
+      const el = document.getElementById(h.slice(1));
+      if (el) {
+        requestAnimationFrame(() => el.scrollIntoView({ behavior: "smooth" }));
+      }
+    }
   } else {
-    window.scrollTo(0, 0);
+    /* Same page: just scroll — no DOM rebuild */
+    if (h && !h.startsWith("#/") && h.length > 1) {
+      const el = document.getElementById(h.slice(1));
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   }
 });
 
-render();
+/* ---------- init ---------- */
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+}
+lastRouteKey = getRouteKey();
+render(null, true);
