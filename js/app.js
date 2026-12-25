@@ -1,6 +1,20 @@
 const data = window.YELVO;
 const app = document.querySelector("#app");
 
+/* ============================================================
+   WHATSAPP CONTACT
+   Change WHATSAPP_NUMBER to your own number:
+   Format: country code + number, digits only (no +, no spaces)
+   Example: "923001234567"
+   ============================================================ */
+const WHATSAPP_NUMBER = "923089163652";
+const WHATSAPP_MESSAGE = "Hi Afaq! I’m exploring Yelvo and loving the collection of websites. I have a quick suggestion/feedback for you — is this a good place to chat?";
+
+function whatsappURL() {
+  const text = encodeURIComponent(WHATSAPP_MESSAGE);
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
+}
+
 const icons = {
   /* ---------- existing 26 category icons ---------- */
   jobs: '<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>',
@@ -59,6 +73,9 @@ const icons = {
   left: '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
   menu: '<path d="M4 12h16"/><path d="M4 18h16"/><path d="M4 6h16"/>',
   x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+
+  /* ---------- WhatsApp brand icon ---------- */
+  whatsapp: '<path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>',
 };
 
 let query = "";
@@ -296,19 +313,25 @@ function header() {
   const links = [
     ["#/", "Home", "Search and discover every site"],
     ["#categories", "Explore Categories", "Browse collections by topic"],
-    ["#popular", "Popular Websites", "Sites students already trust"],
+    ["#popular", "Popular Websites", "Trusted sites everyone uses"],
     ["#about", "About", "Why Yelvo exists"],
     ["#/faq", "FAQs", "Answers to common questions"],
   ];
   return `<header class="header">
     <div class="wrap bar top-controls">
-      <div class="menu-dropdown">
-        <button class="icon-btn menu" type="button" aria-haspopup="true" aria-label="Navigation menu">
-          ${icon("menu", 20)}
-        </button>
-        <nav id="dropdown-nav" class="dropdown-nav" aria-label="Primary">
-          ${links.map(([href, label, desc], i) => `<a class="dropdown-link" style="--i:${i}" href="${href}"><span class="dropdown-link-text"><strong>${label}</strong><span>${desc}</span></span>${icon("right", 16)}</a>`).join("")}
-        </nav>
+      <div class="menu-area">
+        <div class="menu-dropdown">
+          <button class="icon-btn menu" type="button" aria-haspopup="true" aria-label="Navigation menu">
+            ${icon("menu", 20)}
+          </button>
+          <nav id="dropdown-nav" class="dropdown-nav" aria-label="Primary">
+            ${links.map(([href, label, desc], i) => `<a class="dropdown-link" style="--i:${i}" href="${href}"><span class="dropdown-link-text"><strong>${label}</strong><span>${desc}</span></span>${icon("right", 16)}</a>`).join("")}
+          </nav>
+        </div>
+        <a class="whatsapp-btn" href="${esc(whatsappURL())}" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+          <span class="whatsapp-icon">${icon("whatsapp", 18)}</span>
+          <span class="whatsapp-label">WhatsApp</span>
+        </a>
       </div>
       <div class="top-search">${field("nav-search", query, "Search websites", "Search websites")}</div>
     </div>
@@ -322,7 +345,7 @@ function footer() {
     <div class="wrap foot">
       <div class="foot-brand">
         ${logo()}
-        <p class="muted small foot-tagline">A curated directory of useful websites for students, job seekers, and freelancers.</p>
+        <p class="muted small foot-tagline">A curated directory of useful websites for everyone — students, professionals, freelancers, families, and everyday internet users.</p>
         <p class="small foot-about">Yelvo brings together carefully chosen tools, platforms, and resources so you can spend less time searching and more time doing. Every link is hand-checked, organised by category, and updated as the web evolves — from job boards and scholarship portals to AI assistants and developer tools.</p>
         <ul class="foot-stats">
           <li><strong>${totalSites}+</strong><span>Websites</span></li>
@@ -406,8 +429,8 @@ function home() {
     <section class="wrap hero">
       <div class="hero-content">
         <h1 class="display display-giant">Every website you need. <span class="mark">All in one place.</span></h1>
-        <p class="lede">Discover the best websites for jobs, learning, AI tools, scholarships, freelancing, productivity, and more. Everything organized in one simple place.</p>
-        ${field("hero-search", query, "Search jobs, AI, scholarships...", "Search websites, categories, and tags")}
+        <p class="lede">Discover the best websites for work, learning, AI tools, finance, travel, health, home, and more. Everything organized in one simple place for every internet user.</p>
+        ${field("hero-search", query, "Search jobs, AI, tools, travel...", "Search websites, categories, and tags")}
         <div class="actions">
           <a class="btn btn-ink" href="#categories">Explore categories</a>
           <a class="btn btn-ghost" href="#popular">Discover websites</a>
@@ -420,7 +443,7 @@ function home() {
       <div class="intro">
         <p class="kicker">Explore categories</p>
         <h2>Find the kind of site you need</h2>
-        <p class="muted" style="margin-top:0.6rem">${data.categories.length} collections covering student life, work, and learning.</p>
+        <p class="muted" style="margin-top:0.6rem">${data.categories.length} collections covering everyday life, work, learning, and hobbies.</p>
       </div>
       <div class="grid three">
         ${data.categories.map(categoryCard).join("")}
@@ -429,8 +452,8 @@ function home() {
     <section class="wrap section" id="popular">
       <div class="intro">
         <p class="kicker">Popular websites</p>
-        <h2>Sites students already trust</h2>
-        <p class="muted" style="margin-top:0.6rem">A short list. Every card uses the site’s real name and icon.</p>
+        <h2>Popular sites people already trust</h2>
+        <p class="muted" style="margin-top:0.6rem">A short list of widely used websites. Every card uses the site’s real name and icon.</p>
       </div>
       <div class="grid three">${data.websites.filter((site) => site.featured).map(card).join("")}</div>
     </section>
@@ -564,12 +587,10 @@ function render(focusId, isRouteChange) {
 
   app.innerHTML = header() + pageHTML + footer();
 
-  /* Reset scroll synchronously before paint so the new page starts at top */
   if (isRouteChange) {
     window.scrollTo(0, 0);
   }
 
-  /* Stagger cards only during fresh page enter, not during search typing */
   const main = app.querySelector("main");
   if (main && isRouteChange) {
     main.classList.add("page-enter");
@@ -623,7 +644,7 @@ function syncSearchInputs(value, exceptId) {
 }
 
 /* ---------- TAP RIPPLE ---------- */
-const rippleTargets = ".card, .cat, .btn, .faq-card, .faq-filter, .dropdown-link, .category-back, .back, .icon-btn, .card-cta";
+const rippleTargets = ".card, .cat, .btn, .faq-card, .faq-filter, .dropdown-link, .category-back, .back, .icon-btn, .card-cta, .whatsapp-btn";
 
 app.addEventListener("pointerdown", (event) => {
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -711,7 +732,6 @@ app.addEventListener("click", (event) => {
     return;
   }
 
-  /* Reset local category search when leaving via category link — no scroll jump */
   const catLink = event.target.closest('a[href^="#/c/"]');
   if (catLink) {
     localQuery = "";
@@ -754,7 +774,6 @@ window.addEventListener("hashchange", () => {
       }
     }
   } else {
-    /* Same page: just scroll — no DOM rebuild */
     if (h && !h.startsWith("#/") && h.length > 1) {
       const el = document.getElementById(h.slice(1));
       if (el) el.scrollIntoView({ behavior: "smooth" });
