@@ -1,4 +1,5 @@
-/* Yelvo — clean solid background + liquid glass + modern cards + centered category hero */
+/* Yelvo — clean solid background + liquid glass + modern cards
+   + centered category hero + poster kinetic hero + WhatsApp button */
 
 :root {
   --font-display: "Space Grotesk", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -106,7 +107,14 @@ section,
   display: none !important;
 }
 
-/* ---------- LEFT: hover dropdown menu ---------- */
+/* ---------- LEFT: menu area (menu dropdown + WhatsApp) ---------- */
+.menu-area {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  pointer-events: auto;
+}
+
 .menu-dropdown {
   position: relative;
   display: inline-flex;
@@ -260,6 +268,77 @@ section,
 .dropdown-link:hover svg {
   opacity: 1;
   transform: translateX(3px);
+}
+
+/* ---------- WHATSAPP BUTTON ---------- */
+.whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 2.85rem;
+  padding: 0 1rem 0 0.8rem;
+  border-radius: 999px;
+  border: 1px solid rgba(37, 211, 102, 0.35);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 8px 22px -12px rgba(17, 17, 17, 0.18);
+  color: var(--ink, #111111);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  overflow: hidden;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.18s ease,
+    box-shadow 0.2s ease;
+}
+
+.whatsapp-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 999px;
+  background: #25D366;
+  color: #ffffff;
+  flex: none;
+}
+
+.whatsapp-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.whatsapp-btn:hover {
+  background: #ffffff;
+  border-color: #25D366;
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 12px 26px -14px rgba(37, 211, 102, 0.55);
+}
+
+.whatsapp-btn:active {
+  transform: scale(0.97) !important;
+}
+
+@media (max-width: 639px) {
+  .menu-area {
+    gap: 0.4rem;
+  }
+  .whatsapp-btn {
+    height: 2.5rem;
+    padding: 0 0.45rem;
+  }
+  .whatsapp-label {
+    display: none;
+  }
 }
 
 /* ============================================================
@@ -872,7 +951,7 @@ section,
 }
 
 /* ============================================================
-   GIANT HERO
+   GIANT HERO + POSTER KINETIC HEADING
    ============================================================ */
 .hero,
 .hero.wrap {
@@ -902,42 +981,58 @@ section,
   font-family: var(--font-poster) !important;
   font-weight: 400 !important;
   text-transform: uppercase;
-  font-size: clamp(3.2rem, 11.4vw, 10.4rem) !important;
-  line-height: 1.06 !important;
-  letter-spacing: 0.012em !important;
+  font-size: clamp(3.6rem, 12.6vw, 11.5rem) !important;
+  line-height: 0.88 !important;
+  letter-spacing: -0.015em !important;
   width: 100% !important;
   max-width: 100% !important;
-  margin: 0 auto 1.4rem !important;
-  padding-bottom: 0.08em;
+  margin: 0 auto 1.5rem !important;
+  padding: 0.04em 0 0.12em;
   text-align: center;
-  background: linear-gradient(180deg, #000000 0%, #3a3a3a 55%, #8c8c8c 100%);
-  background-size: 100% 1.06em;
-  background-repeat: repeat-y;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  text-wrap: wrap;
+  text-wrap: balance;
   overflow: visible;
+  color: var(--ink, #111111);
+  background: none;
+  -webkit-text-fill-color: currentColor;
 }
 
+/* Fallback if .mark is used elsewhere */
 .display-giant .mark {
-  display: inline-block;
-  max-width: 100%;
-  background: linear-gradient(180deg, #000000 0%, #3a3a3a 55%, #8c8c8c 100%);
-  background-size: 100% 1.06em;
-  background-repeat: repeat-y;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
+  display: inline;
+  background: none;
+  color: inherit;
   padding: 0;
   margin: 0;
   border-radius: 0;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-  line-height: 1.06;
-  vertical-align: baseline;
+}
+
+/* Words stay together, characters animate individually */
+.kinetic-word {
+  display: inline-block;
+  white-space: nowrap;
+  margin-inline: 0.04em;
+}
+
+.kinetic-char {
+  display: inline-block;
+  will-change: transform;
+  background: linear-gradient(180deg, #111111 0%, #3d3d3d 58%, #1a1a1a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0.045em 0 rgba(0, 0, 0, 0.14));
+  animation: heroCharWave 2.3s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -85ms);
+}
+
+@keyframes heroCharWave {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -0.14em, 0);
+  }
 }
 
 .hero .lede {
@@ -978,7 +1073,7 @@ section,
 @media (max-width: 899px) {
   .display-giant {
     font-size: clamp(2.8rem, 12.6vw, 6.4rem) !important;
-    line-height: 1.08 !important;
+    line-height: 0.96 !important;
   }
 }
 
@@ -990,8 +1085,8 @@ section,
   }
   .display-giant {
     font-size: clamp(2.2rem, 12vw, 3.9rem) !important;
-    line-height: 1.1 !important;
-    letter-spacing: 0.01em !important;
+    line-height: 0.98 !important;
+    letter-spacing: 0.005em !important;
     margin-bottom: 1.25rem !important;
   }
   .hero .lede {
@@ -1266,7 +1361,7 @@ section,
 }
 
 /* ============================================================
-   MODERN WEBSITE CARDS (.card.modern-card)
+   MODERN WEBSITE CARDS
    ============================================================ */
 .card,
 .cat {
@@ -1501,7 +1596,7 @@ section,
 }
 
 /* ============================================================
-   MODERN CATEGORY CARDS (.cat.modern-cat)
+   MODERN CATEGORY CARDS
    ============================================================ */
 .modern-cat {
   display: flex !important;
@@ -1632,7 +1727,7 @@ section,
 }
 
 /* ============================================================
-   SEARCH BAR — soft glow
+   SEARCH BAR & PANELS
    ============================================================ */
 .field {
   border: none !important;
@@ -1716,7 +1811,7 @@ section,
 }
 
 /* ============================================================
-   SCROLL PERFORMANCE
+   SCROLL PERFORMANCE & REDUCED MOTION
    ============================================================ */
 .btn,
 .icon-btn,
@@ -1725,92 +1820,14 @@ section,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.001ms !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-/* ============================================================
-   WHATSAPP BUTTON — header menu area
-   ============================================================ */
-.menu-area {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  pointer-events: auto;
-}
-
-.whatsapp-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  height: 2.85rem;
-  padding: 0 1rem 0 0.8rem;
-  border-radius: 999px;
-  border: 1px solid rgba(37, 211, 102, 0.35);
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 8px 22px -12px rgba(17, 17, 17, 0.18);
-  color: var(--ink, #111111);
-  text-decoration: none;
-  font-family: var(--font-display);
-  font-size: 0.84rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  overflow: hidden;
-  transition:
-    background 0.2s ease,
-    border-color 0.2s ease,
-    transform 0.18s var(--ease-out-expo, ease),
-    box-shadow 0.2s ease;
-}
-
-.whatsapp-icon {
-  display: inline-grid;
-  place-items: center;
-  width: 1.55rem;
-  height: 1.55rem;
-  border-radius: 999px;
-  background: #25D366;
-  color: #ffffff;
-  flex: none;
-}
-
-.whatsapp-icon svg {
-  width: 15px;
-  height: 15px;
-}
-
-.whatsapp-btn:hover {
-  background: #ffffff;
-  border-color: #25D366;
-  transform: translateY(-1px);
-  box-shadow:
-    inset 0 1px 0 #ffffff,
-    0 12px 26px -14px rgba(37, 211, 102, 0.55);
-}
-
-.whatsapp-btn:active {
-  transform: scale(0.97) !important;
-}
-
-@media (max-width: 639px) {
-  .menu-area {
-    gap: 0.4rem;
-  }
-  .whatsapp-btn {
-    height: 2.5rem;
-    padding: 0 0.7rem;
-  }
-  .whatsapp-label {
-    display: none;
-  }
-  .whatsapp-btn {
-    padding: 0 0.45rem;
+  .kinetic-char {
+    animation: none !important;
   }
 }

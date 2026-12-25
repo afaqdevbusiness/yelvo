@@ -168,6 +168,25 @@ function getRouteKey() {
   return "home";
 }
 
+/* ---------- KINETIC HERO (per-character wave) ---------- */
+function kineticHero(text) {
+  let index = 0;
+  return text
+    .split(" ")
+    .map((word) => {
+      const chars = word
+        .split("")
+        .map((ch) => {
+          const i = index++;
+          return `<span class="kinetic-char" style="--i:${i}">${esc(ch)}</span>`;
+        })
+        .join("");
+      index += 2;
+      return `<span class="kinetic-word">${chars}</span>`;
+    })
+    .join(" ");
+}
+
 /* ---------- FAQ DATA ---------- */
 const faqData = [
   {
@@ -428,7 +447,7 @@ function home() {
   return `<main>
     <section class="wrap hero">
       <div class="hero-content">
-        <h1 class="display display-giant">Every website you need. <span class="mark">All in one place.</span></h1>
+        <h1 class="display display-giant">${kineticHero("Every website you need. All in one place.")}</h1>
         <p class="lede">Discover the best websites for work, learning, AI tools, finance, travel, health, home, and more. Everything organized in one simple place for every internet user.</p>
         ${field("hero-search", query, "Search jobs, AI, tools, travel...", "Search websites, categories, and tags")}
         <div class="actions">
