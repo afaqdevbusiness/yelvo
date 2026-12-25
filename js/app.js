@@ -154,7 +154,7 @@ function favicon(site) {
   }
 }
 
-/* ---------- ROUTES (separate pages) ---------- */
+/* ---------- ROUTES ---------- */
 function route() {
   const hash = (location.hash || "#/").replace(/^#/, "");
   if (hash === "/faq") return { page: "faq" };
@@ -368,11 +368,76 @@ function footer() {
   const year = new Date().getFullYear();
   const totalSites = data.websites.length;
   return `<footer class="footer">
+
+    <!-- CODED ANIMATED WEBSITE GRAPHIC (no external image) -->
+    <div class="footer-visual">
+      <div class="footer-visual-card">
+        <div class="footer-visual-copy">
+          <p class="kicker">Yelvo in action</p>
+          <h3>Every useful site, one clean search.</h3>
+          <p>Type what you need, browse curated categories, and open trusted websites directly — no tabs, no clutter, no sign-ups.</p>
+        </div>
+        <div class="fweb-stage" aria-hidden="true">
+          <div class="fweb-window">
+            <div class="fweb-bar">
+              <span class="fweb-dot is-yellow"></span>
+              <span class="fweb-dot"></span>
+              <span class="fweb-dot"></span>
+              <div class="fweb-url"><span>https://yelvo-xi.vercel.app/</span></div>
+            </div>
+            <div class="fweb-grid">
+              <div class="fweb-tile is-active">
+                <span class="fweb-pill">${icon("search", 11)}</span>
+                <span class="fweb-line"></span>
+                <span class="fweb-line is-short"></span>
+              </div>
+              <div class="fweb-tile">
+                <span class="fweb-pill is-ghost">${icon("ai", 11)}</span>
+                <span class="fweb-line"></span>
+                <span class="fweb-line is-short"></span>
+              </div>
+              <div class="fweb-tile">
+                <span class="fweb-pill is-ghost">${icon("jobs", 11)}</span>
+                <span class="fweb-line"></span>
+                <span class="fweb-line is-short"></span>
+              </div>
+              <div class="fweb-tile">
+                <span class="fweb-pill is-ghost">${icon("learning", 11)}</span>
+                <span class="fweb-line"></span>
+                <span class="fweb-line is-short"></span>
+              </div>
+              <div class="fweb-tile">
+                <span class="fweb-pill is-ghost">${icon("design", 11)}</span>
+                <span class="fweb-line"></span>
+                <span class="fweb-line is-short"></span>
+              </div>
+              <div class="fweb-tile">
+                <span class="fweb-pill is-ghost">${icon("finance", 11)}</span>
+                <span class="fweb-line"></span>
+                <span class="fweb-line is-short"></span>
+              </div>
+            </div>
+            <span class="fweb-ring"></span>
+            <span class="fweb-cursor">
+              <svg viewBox="0 0 24 24"><path d="M4 2l16 8-7 2-3 7-6-17z"/></svg>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div class="wrap foot">
       <div class="foot-brand">
         ${logo()}
         <p class="muted small foot-tagline">A curated directory of useful websites for everyone — students, professionals, freelancers, families, and everyday internet users.</p>
         <p class="small foot-about">Yelvo brings together carefully chosen tools, platforms, and resources so you can spend less time searching and more time doing. Every link is hand-checked, organised by category, and updated as the web evolves — from job boards and scholarship portals to AI assistants and developer tools.</p>
+        <div class="foot-dev-row">
+          <img class="foot-dev-photo" src="./assets/developer.jpg" alt="${esc(data.brand.developer)}" loading="lazy" decoding="async">
+          <div class="foot-dev-meta">
+            <strong>${esc(data.brand.developer)}</strong>
+            <span>Co-founder of Andro Nexa</span>
+          </div>
+        </div>
         <ul class="foot-stats">
           <li><strong>${totalSites}+</strong><span>Websites</span></li>
           <li><strong>${data.categories.length}</strong><span>Categories</span></li>
@@ -467,6 +532,29 @@ function home() {
 
     <div id="results-slot">${resultsHTML(results, trimmed)}</div>
 
+    <!-- GIANT STATS BAND -->
+    <section class="wrap section home-section" id="yelvo-stats">
+      <div class="stat-band">
+        <div class="stat-block">
+          <strong>${totalSites}+</strong>
+          <span>Curated websites</span>
+        </div>
+        <div class="stat-block">
+          <strong>${data.categories.length}</strong>
+          <span>Categories</span>
+        </div>
+        <div class="stat-block">
+          <strong>100%</strong>
+          <span>Free forever</span>
+        </div>
+        <div class="stat-block">
+          <strong>0</strong>
+          <span>Sign-ups needed</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY YELVO -->
     <section class="wrap section home-section" id="why-yelvo">
       <div class="home-intro">
         <p class="kicker">Why Yelvo</p>
@@ -507,6 +595,48 @@ function home() {
       </div>
     </section>
 
+    <!-- WHO IS IT FOR -->
+    <section class="wrap section home-section" id="who-for">
+      <div class="home-intro">
+        <p class="kicker">Made for everyone</p>
+        <h2>One directory. Every kind of user.</h2>
+        <p>Whether you are studying, job hunting, building a business, managing a home, or just exploring the web — Yelvo has a collection for you.</p>
+      </div>
+      <div class="home-benefits">
+        <article class="benefit-card">
+          <span class="benefit-icon">${icon("university", 22)}</span>
+          <h3>Students</h3>
+          <p>Scholarships, learning platforms, study tools, and university resources in one place.</p>
+        </article>
+        <article class="benefit-card">
+          <span class="benefit-icon">${icon("jobs", 22)}</span>
+          <h3>Job seekers</h3>
+          <p>Job boards, internship portals, resume tools, and career growth platforms.</p>
+        </article>
+        <article class="benefit-card">
+          <span class="benefit-icon">${icon("freelancing", 22)}</span>
+          <h3>Freelancers</h3>
+          <p>Marketplaces, invoicing tools, portfolio builders, and client-finding platforms.</p>
+        </article>
+        <article class="benefit-card">
+          <span class="benefit-icon">${icon("business", 22)}</span>
+          <h3>Entrepreneurs</h3>
+          <p>Startup resources, marketing tools, analytics, and business planning websites.</p>
+        </article>
+        <article class="benefit-card">
+          <span class="benefit-icon">${icon("parenting", 22)}</span>
+          <h3>Families</h3>
+          <p>Health, home, parenting, recipes, shopping deals, and everyday family helpers.</p>
+        </article>
+        <article class="benefit-card">
+          <span class="benefit-icon">${icon("personal", 22)}</span>
+          <h3>Everyday users</h3>
+          <p>AI tools, streaming, travel, finance, news, and quick utilities for daily life.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
     <section class="wrap section home-section" id="how-it-works">
       <div class="home-intro">
         <p class="kicker">How it works</p>
@@ -532,6 +662,7 @@ function home() {
       </div>
     </section>
 
+    <!-- CTA BAND -->
     <section class="wrap section home-section" id="start-exploring">
       <div class="home-cta-band">
         <div>
