@@ -2,7 +2,7 @@ const data = window.YELVO;
 const app = document.querySelector("#app");
 
 const WHATSAPP_NUMBER = "923089163652";
-const WHATSAPP_MESSAGE = "Hi Afaq! I’m exploring Yelvo and loving the collection of websites. I have a quick suggestion/feedback for you — is this a good place to chat?";
+const WHATSAPP_MESSAGE = "Hi Afaq! I'm exploring Yelvo and loving the collection of websites. I have a quick suggestion/feedback for you — is this a good place to chat?";
 
 function whatsappURL() {
   const text = encodeURIComponent(WHATSAPP_MESSAGE);
@@ -287,67 +287,75 @@ function header() {
 function footer() {
   const year = new Date().getFullYear();
   const totalSites = data.websites.length;
+  const visibleCats = data.categories.slice(0, 8);
+  const hasMoreCats = data.categories.length > 8;
+
   return `<footer class="footer">
-    <div class="footer-visual">
-      <div class="footer-visual-card">
-        <div class="footer-visual-copy">
-          <p class="kicker">Yelvo in action</p>
-          <h3>Every useful site, one clean search.</h3>
-          <p>Type what you need, browse curated categories, and open trusted websites directly — no tabs, no clutter, no sign-ups.</p>
+    <div class="footer-top">
+      <div class="wrap footer-grid">
+
+        <!-- BRAND COLUMN -->
+        <div class="footer-brand">
+          ${logo()}
+          <p class="footer-tagline">Every useful website, one clean search. Curated for work, learning, and everyday life — no sign-ups, no paywalls.</p>
+          <ul class="footer-stats">
+            <li><strong>${totalSites}+</strong><span>Websites</span></li>
+            <li><strong>${data.categories.length}</strong><span>Categories</span></li>
+            <li><strong>100%</strong><span>Free</span></li>
+          </ul>
         </div>
-        <div class="fweb-stage" aria-hidden="true">
-          <div class="fweb-window">
-            <div class="fweb-bar">
-              <span class="fweb-dot is-yellow"></span>
-              <span class="fweb-dot"></span>
-              <span class="fweb-dot"></span>
-              <div class="fweb-url"><span>yelvo.directory / explore</span></div>
+
+        <!-- EXPLORE -->
+        <div class="footer-col">
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="#/">Home</a></li>
+            <li><a href="#/categories">Categories</a></li>
+            <li><a href="#/popular">Popular</a></li>
+            <li><a href="#/about">About</a></li>
+            <li><a href="#/faq">FAQs</a></li>
+          </ul>
+        </div>
+
+        <!-- CATEGORIES (limited to 8) -->
+        <div class="footer-col">
+          <h3>Categories</h3>
+          <ul>
+            ${visibleCats.map((item) => `<li><a href="#/c/${item.id}">${esc(item.name)}</a></li>`).join("")}
+            ${hasMoreCats ? `<li><a class="footer-cats-more" href="#/categories">View all ${data.categories.length} →</a></li>` : ""}
+          </ul>
+        </div>
+
+        <!-- CONNECT -->
+        <div class="footer-col footer-connect">
+          <h3>Connect</h3>
+
+          <a class="footer-wa" href="${esc(whatsappURL())}" target="_blank" rel="noopener noreferrer">
+            <span class="footer-wa-icon">${icon("whatsapp", 18)}</span>
+            <div>
+              <strong>Chat on WhatsApp</strong>
+              <span>Suggestions · Feedback</span>
             </div>
-            <div class="fweb-grid">
-              <div class="fweb-tile is-active"><span class="fweb-pill">${icon("search", 11)}</span><span class="fweb-line"></span><span class="fweb-line is-short"></span></div>
-              <div class="fweb-tile"><span class="fweb-pill is-ghost">${icon("ai", 11)}</span><span class="fweb-line"></span><span class="fweb-line is-short"></span></div>
-              <div class="fweb-tile"><span class="fweb-pill is-ghost">${icon("jobs", 11)}</span><span class="fweb-line"></span><span class="fweb-line is-short"></span></div>
-              <div class="fweb-tile"><span class="fweb-pill is-ghost">${icon("learning", 11)}</span><span class="fweb-line"></span><span class="fweb-line is-short"></span></div>
-              <div class="fweb-tile"><span class="fweb-pill is-ghost">${icon("design", 11)}</span><span class="fweb-line"></span><span class="fweb-line is-short"></span></div>
-              <div class="fweb-tile"><span class="fweb-pill is-ghost">${icon("finance", 11)}</span><span class="fweb-line"></span><span class="fweb-line is-short"></span></div>
+          </a>
+
+          <div class="footer-dev">
+            <img class="footer-dev-photo" src="./assets/developer.jpg" alt="${esc(data.brand.developer)}" loading="lazy" decoding="async">
+            <div class="footer-dev-meta">
+              <strong>${esc(data.brand.developer)}</strong>
+              <span>Co-founder of Andro Nexa</span>
             </div>
-            <span class="fweb-ring"></span>
-            <span class="fweb-cursor"><svg viewBox="0 0 24 24"><path d="M4 2l16 8-7 2-3 7-6-17z"/></svg></span>
           </div>
         </div>
+
       </div>
     </div>
-    <div class="wrap foot">
-      <div class="foot-brand">
-        ${logo()}
-        <p class="muted small foot-tagline">A curated directory of useful websites for everyone — students, professionals, freelancers, families, and everyday internet users.</p>
-        <p class="small foot-about">Yelvo brings together carefully chosen tools, platforms, and resources so you can spend less time searching and more time doing.</p>
-        <div class="foot-dev-row">
-          <img class="foot-dev-photo" src="./assets/developer.jpg" alt="${esc(data.brand.developer)}" loading="lazy" decoding="async">
-          <div class="foot-dev-meta"><strong>${esc(data.brand.developer)}</strong><span>Co-founder of Andro Nexa</span></div>
-        </div>
-        <ul class="foot-stats">
-          <li><strong>${totalSites}+</strong><span>Websites</span></li>
-          <li><strong>${data.categories.length}</strong><span>Categories</span></li>
-          <li><strong>100%</strong><span>Hand-picked</span></li>
-        </ul>
-      </div>
-      <div>
-        <h2>Explore</h2>
-        <ul>
-          <li><a href="#/">Home</a></li>
-          <li><a href="#/categories">Categories</a></li>
-          <li><a href="#/popular">Popular websites</a></li>
-          <li><a href="#/about">About</a></li>
-          <li><a href="#/faq">FAQs</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>Categories</h2>
-        <ul class="cats">${data.categories.map((item) => `<li><a href="#/c/${item.id}">${esc(item.name)}</a></li>`).join("")}</ul>
+
+    <div class="footer-bottom">
+      <div class="wrap footer-bottom-inner">
+        <p class="footer-copy">© ${year} Yelvo. Developed by ${esc(data.brand.developer)}, co-founder of Andro Nexa.</p>
+        <p class="footer-note">Made with care · 100% free forever</p>
       </div>
     </div>
-    <div class="legal"><div class="wrap"><p>© ${year} Yelvo. Developed by ${esc(data.brand.developer)}, co-founder of Andro Nexa.</p></div></div>
   </footer>`;
 }
 
@@ -381,6 +389,27 @@ function categoryResultsHTML(results, item, localQuery) {
     ? `Nothing in ${esc(item.name)} matches “${esc(localQuery.trim())}”.`
     : `No websites in ${esc(item.name)} yet.`;
   return `<div class="empty"><h3>No websites found</h3><p>${msg}</p>${localQuery.trim() ? `<button class="btn btn-ink" style="margin-top:1rem" type="button" data-clear="category-search">Clear search</button>` : ""}</div>`;
+}
+
+function categoryMarquee() {
+  const items = data.categories;
+  if (!items.length) return "";
+
+  const card = (item) => `<a class="marquee-card" href="#/c/${item.id}">
+    <span>${esc(item.name)}</span>
+    <span class="marquee-card-arrow">${icon("right", 14)}</span>
+  </a>`;
+
+  // Render the list twice so the -50% translate loops seamlessly
+  const cardsHTML = items.map(card).join("");
+
+  return `<section class="category-marquee-wrap" aria-label="Explore categories">
+    <div class="category-marquee">
+      <div class="category-marquee-track">
+        ${cardsHTML}${cardsHTML}
+      </div>
+    </div>
+  </section>`;
 }
 
 function categoryCard(item) {
@@ -421,6 +450,8 @@ function home() {
         <p class="meta"><strong>${totalSites}</strong> websites across <strong>${data.categories.length}</strong> categories</p>
       </div>
     </section>
+
+    ${categoryMarquee()}
 
     <div id="results-slot">${resultsHTML(results, trimmed)}</div>
 
@@ -497,7 +528,7 @@ function popularPage() {
     <div class="category-hero">
       <p class="kicker">Popular</p>
       <h1 class="display category-giant">Popular Websites</h1>
-      <p class="lede">A short list of widely used websites people already trust. Every card uses the site’s real name and icon.</p>
+      <p class="lede">A short list of widely used websites people already trust. Every card uses the site's real name and icon.</p>
       <p class="category-meta"><strong>${featured.length}</strong> featured websites</p>
     </div>
     <div class="grid three">${featured.map(card).join("")}</div>
@@ -664,7 +695,7 @@ function syncSearchInputs(value, exceptId) {
   });
 }
 
-const rippleTargets = ".card, .cat, .btn, .faq-card, .faq-filter, .dropdown-link, .category-back, .back, .icon-btn, .card-cta, .whatsapp-btn, .subcat-pill";
+const rippleTargets = ".card, .cat, .btn, .faq-card, .faq-filter, .dropdown-link, .category-back, .back, .icon-btn, .card-cta, .whatsapp-btn, .subcat-pill, .marquee-card";
 
 app.addEventListener("pointerdown", (event) => {
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
