@@ -832,5 +832,41 @@ window.addEventListener("hashchange", () => {
 });
 
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-lastRouteKey = getRouteKey();
-render(null, true);
+
+/* ============================================================
+   BOOT — wait for all data-*.js files to finish registering
+   (some may use DOMContentLoaded / setTimeout, so we delay render)
+   ============================================================ */
+
+function bootApp() {
+  lastRouteKey = getRouteKey();
+  render(null, true);
+
+  console.log(
+    "%c[Yelvo] Boot render → " + data.categories.length + " categories, " + data.websites.length + " websites",
+    "color:#0a0;font-weight:bold"
+  );
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", bootApp, { once: true });
+} else {
+  bootApp();
+}
+
+/* Safety net: if data was still being added after the first render
+   (async data file), re-render once everything has finished. */
+window.addEventListener("load", () => {
+  setTimeout(() => {
+    const renderedMarqueeCards = app.querySelectorAll(".marquee-card").length / 2; // rendered twice
+    const onHome = route().page === "home";
+
+    if (onHome && renderedMarqueeCards > 0 && renderedMarqueeCards < data.categories.length) {
+      console.warn(
+        "[Yelvo] Data was incomplete at boot — re-rendering. " +
+        "Rendered: " + renderedMarqueeCards + " → Data: " + data.categories.length
+      );
+      render(null, true);
+    }
+  }, 300);
+});
