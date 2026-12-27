@@ -287,14 +287,12 @@ function header() {
 function footer() {
   const year = new Date().getFullYear();
   const totalSites = data.websites.length;
-  const visibleCats = data.categories.slice(0, 8);
-  const hasMoreCats = data.categories.length > 8;
 
   return `<footer class="footer">
     <div class="footer-top">
       <div class="wrap footer-grid">
 
-        <!-- BRAND COLUMN -->
+        <!-- BRAND -->
         <div class="footer-brand">
           ${logo()}
           <p class="footer-tagline">Every useful website, one clean search. Curated for work, learning, and everyday life — no sign-ups, no paywalls.</p>
@@ -317,19 +315,17 @@ function footer() {
           </ul>
         </div>
 
-        <!-- CATEGORIES (limited to 8) -->
-        <div class="footer-col">
+        <!-- ALL CATEGORIES IN 2 COLUMNS -->
+        <div class="footer-col footer-col-categories">
           <h3>Categories</h3>
-          <ul>
-            ${visibleCats.map((item) => `<li><a href="#/c/${item.id}">${esc(item.name)}</a></li>`).join("")}
-            ${hasMoreCats ? `<li><a class="footer-cats-more" href="#/categories">View all ${data.categories.length} →</a></li>` : ""}
+          <ul class="footer-cats-list">
+            ${data.categories.map((item) => `<li><a href="#/c/${item.id}">${esc(item.name)}</a></li>`).join("")}
           </ul>
         </div>
 
         <!-- CONNECT -->
         <div class="footer-col footer-connect">
           <h3>Connect</h3>
-
           <a class="footer-wa" href="${esc(whatsappURL())}" target="_blank" rel="noopener noreferrer">
             <span class="footer-wa-icon">${icon("whatsapp", 18)}</span>
             <div>
@@ -337,7 +333,6 @@ function footer() {
               <span>Suggestions · Feedback</span>
             </div>
           </a>
-
           <div class="footer-dev">
             <img class="footer-dev-photo" src="./assets/developer.jpg" alt="${esc(data.brand.developer)}" loading="lazy" decoding="async">
             <div class="footer-dev-meta">
@@ -833,17 +828,11 @@ window.addEventListener("hashchange", () => {
 
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
-/* ============================================================
-   BOOT — wait for all data-*.js files to finish registering
-   (some may use DOMContentLoaded / setTimeout, so we delay render)
-   ============================================================ */
-
 function bootApp() {
   lastRouteKey = getRouteKey();
   render(null, true);
-
   console.log(
-    "%c[Yelvo] Boot render → " + data.categories.length + " categories, " + data.websites.length + " websites",
+    "%c[Yelvo] Loaded → " + data.categories.length + " categories, " + data.websites.length + " websites",
     "color:#0a0;font-weight:bold"
   );
 }
@@ -854,19 +843,12 @@ if (document.readyState === "loading") {
   bootApp();
 }
 
-/* Safety net: if data was still being added after the first render
-   (async data file), re-render once everything has finished. */
 window.addEventListener("load", () => {
   setTimeout(() => {
-    const renderedMarqueeCards = app.querySelectorAll(".marquee-card").length / 2; // rendered twice
+    const marqueeCards = app.querySelectorAll(".marquee-card").length / 2;
     const onHome = route().page === "home";
-
-    if (onHome && renderedMarqueeCards > 0 && renderedMarqueeCards < data.categories.length) {
-      console.warn(
-        "[Yelvo] Data was incomplete at boot — re-rendering. " +
-        "Rendered: " + renderedMarqueeCards + " → Data: " + data.categories.length
-      );
+    if (onHome && marqueeCards > 0 && marqueeCards < data.categories.length) {
       render(null, true);
     }
-  }, 300);
+  }, 250);
 });
