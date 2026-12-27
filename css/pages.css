@@ -1,11 +1,10 @@
 /* ============================================================
-   YELVO — PAGES.CSS (Clean Consolidated Version)
-   Includes:
+   YELVO — PAGES.CSS (Complete + Mobile/iPad Responsive)
    1. Standalone page spacing
    2. Subcategory filter pills
    3. Home extra sections (stats, benefits, steps, CTA)
    4. Category marquee (right → left loop)
-   5. Modern 4-column footer (ALL categories in 2 columns)
+   5. Modern Footer — ALL categories in 2 columns
    ============================================================ */
 
 /* ---------- 1. Standalone page spacing ---------- */
@@ -13,10 +12,7 @@
   padding-top: 1.25rem !important;
 }
 
-.category-page .grid.three {
-  margin-top: 1.8rem;
-}
-
+.category-page .grid.three,
 .page-standalone .about-modern,
 .page-standalone .grid.three {
   margin-top: 1.8rem;
@@ -457,7 +453,7 @@
 }
 
 /* ============================================================
-   5. MODERN FOOTER — 4-col grid, ALL categories in 2 cols
+   5. MODERN FOOTER — ALL categories in 2 columns
    ============================================================ */
 .footer {
   position: relative !important;
@@ -485,14 +481,14 @@
 .footer::after { display: none !important; content: none !important; }
 .footer > * { position: relative; z-index: 1; }
 
-/* Footer top + grid */
+/* Footer top + Desktop grid */
 .footer .footer-top {
   padding: 3.75rem 0 2.75rem !important;
 }
 
 .footer .footer-grid {
   display: grid !important;
-  grid-template-columns: 1.35fr 0.72fr 2.25fr 1.28fr !important;
+  grid-template-columns: 1.15fr 0.65fr 2.5fr 1.2fr !important;
   gap: 2rem 2.25rem !important;
   align-items: start !important;
 }
@@ -603,34 +599,39 @@
   transform: translateX(3px) !important;
 }
 
-/* All categories in 2 columns */
-.footer .footer-cats-list {
+/* ---------- CATEGORIES IN 2 COLUMNS (High specificity override) ---------- */
+.footer .footer-col ul.footer-cats-list {
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 0.55rem 1rem !important;
-  list-style: none !important;
+  flex-direction: initial !important;
+  column-gap: 1.4rem !important;
+  row-gap: 0.55rem !important;
   margin: 0 !important;
   padding: 0 !important;
+  list-style: none !important;
+  align-items: start !important;
 }
 
-.footer .footer-cats-list li {
+.footer .footer-col ul.footer-cats-list li {
   margin: 0 !important;
   padding: 0 !important;
   min-width: 0 !important;
+  width: 100% !important;
 }
 
-.footer .footer-cats-list li a {
+.footer .footer-col ul.footer-cats-list li a {
   display: block !important;
   font-size: 0.84rem !important;
-  line-height: 1.35 !important;
+  line-height: 1.38 !important;
   color: rgba(255, 255, 255, 0.78) !important;
   text-decoration: none !important;
+  white-space: normal !important;
   overflow-wrap: break-word !important;
   word-break: break-word !important;
   transition: color 0.18s ease, transform 0.18s ease !important;
 }
 
-.footer .footer-cats-list li a:hover {
+.footer .footer-col ul.footer-cats-list li a:hover {
   color: var(--yellow, #f5c400) !important;
   transform: translateX(3px) !important;
 }
@@ -776,108 +777,180 @@
 .footer .footer-note { color: rgba(255, 255, 255, 0.42) !important; }
 
 /* ============================================================
-   RESPONSIVE — ALL BREAKPOINTS
+   RESPONSIVE — TABLET / iPAD (640px – 1023px)
    ============================================================ */
-@media (max-width: 899px) {
+@media (max-width: 1023px) and (min-width: 640px) {
+  .footer .footer-top {
+    padding: 3rem 0 2.25rem !important;
+  }
+
+  .footer .footer-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 2rem 2rem !important;
+  }
+
+  .footer .footer-brand {
+    grid-column: 1 / -1 !important;
+    order: 1 !important;
+  }
+
+  .footer .footer-brand .footer-tagline {
+    max-width: 60ch !important;
+  }
+
+  .footer .footer-col:not(.footer-col-categories):not(.footer-connect) {
+    order: 2 !important;
+  }
+
+  .footer .footer-connect {
+    order: 3 !important;
+  }
+
+  .footer .footer-col-categories {
+    grid-column: 1 / -1 !important;
+    order: 4 !important;
+  }
+
+  .footer .footer-col ul.footer-cats-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: 2rem !important;
+    row-gap: 0.6rem !important;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE — MOBILE (< 640px)
+   ============================================================ */
+@media (max-width: 639px) {
   .home-benefits,
   .home-steps {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
   }
+
+  .home-intro h2 {
+    font-size: clamp(2.1rem, 12vw, 3.6rem) !important;
+  }
+
   .stat-band {
     grid-template-columns: 1fr 1fr;
+    border-radius: 1.4rem;
   }
+
+  .stat-block {
+    padding: 1.25rem 0.75rem;
+  }
+
   .stat-block:nth-child(2) { border-right: 0; }
   .stat-block:nth-child(1),
   .stat-block:nth-child(2) {
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
-}
 
-@media (max-width: 1023px) and (min-width: 640px) {
-  .footer .footer-grid {
-    grid-template-columns: 1fr 1fr !important;
-    gap: 2.2rem 2.5rem !important;
+  .stat-block strong {
+    font-size: clamp(2rem, 10vw, 3rem);
   }
+
+  .home-cta-band {
+    padding: 1.5rem;
+    border-radius: 1.5rem;
+  }
+
+  .home-cta-band h2 {
+    font-size: clamp(1.9rem, 10vw, 2.8rem) !important;
+  }
+
+  .page-standalone .grid.three,
+  .page-standalone .about-modern {
+    margin-top: 1.3rem;
+  }
+
+  /* Marquee mobile */
+  .category-marquee-wrap {
+    padding: 0.5rem 0 1.75rem;
+  }
+
+  .category-marquee-track {
+    gap: 0.7rem;
+    animation-duration: 45s;
+  }
+
+  .marquee-card {
+    padding: 0.78rem 1.05rem;
+    font-size: 0.84rem;
+    border-radius: 0.9rem;
+    gap: 0.55rem;
+  }
+
+  /* Footer mobile */
+  .footer {
+    margin-top: 3rem !important;
+  }
+
+  .footer .footer-top {
+    padding: 2.5rem 0 1.75rem !important;
+  }
+
+  .footer .footer-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.85rem !important;
+  }
+
   .footer .footer-brand {
-    grid-column: 1 / -1 !important;
+    order: 1 !important;
   }
+
+  .footer .footer-col:not(.footer-col-categories):not(.footer-connect) {
+    order: 2 !important;
+  }
+
   .footer .footer-col-categories {
-    grid-column: 1 / -1 !important;
+    order: 3 !important;
   }
-  .footer .footer-cats-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+
+  .footer .footer-connect {
+    order: 4 !important;
   }
-}
 
-/* ============================================================
-   FOOTER CATEGORIES — FORCE 2 COLUMNS (specificity fix)
-   ============================================================ */
-
-/* Desktop grid: give Categories column more room */
-@media (min-width: 1024px) {
-  .footer .footer-grid {
-    grid-template-columns: 1.25fr 0.7fr 2.35fr 1.25fr !important;
-    gap: 2rem 2.5rem !important;
+  .footer .footer-tagline {
+    max-width: none !important;
+    margin-bottom: 1.25rem !important;
   }
-}
 
-/* Force 2-column layout (higher specificity than ".footer .footer-col ul") */
-.footer .footer-col ul.footer-cats-list {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  flex-direction: initial !important;
-  column-gap: 1.5rem !important;
-  row-gap: 0.55rem !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  list-style: none !important;
-  align-items: start !important;
-}
-
-.footer .footer-col ul.footer-cats-list li {
-  margin: 0 !important;
-  padding: 0 !important;
-  min-width: 0 !important;
-  width: 100% !important;
-}
-
-.footer .footer-col ul.footer-cats-list li a {
-  display: block !important;
-  font-size: 0.84rem !important;
-  line-height: 1.35 !important;
-  color: rgba(255, 255, 255, 0.78) !important;
-  text-decoration: none !important;
-  white-space: normal !important;
-  overflow-wrap: break-word !important;
-  word-break: break-word !important;
-  transition: color 0.18s ease, transform 0.18s ease !important;
-}
-
-.footer .footer-col ul.footer-cats-list li a:hover {
-  color: var(--yellow, #f5c400) !important;
-  transform: translateX(3px) !important;
-}
-
-/* Tablet: Categories spans full width in 3 columns */
-@media (max-width: 1023px) and (min-width: 640px) {
-  .footer .footer-col-categories {
-    grid-column: 1 / -1 !important;
+  .footer .footer-stats {
+    gap: 1.25rem !important;
   }
-  .footer .footer-col ul.footer-cats-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    column-gap: 1.25rem !important;
-  }
-}
 
-/* Mobile: keep 2 columns */
-@media (max-width: 639px) {
+  .footer .footer-stats strong {
+    font-size: 1.2rem !important;
+  }
+
+  /* Keep Categories in 2 clean columns on mobile */
   .footer .footer-col ul.footer-cats-list {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    column-gap: 1rem !important;
+    column-gap: 0.9rem !important;
     row-gap: 0.5rem !important;
   }
+
   .footer .footer-col ul.footer-cats-list li a {
     font-size: 0.8rem !important;
+    line-height: 1.35 !important;
+  }
+
+  .footer .footer-wa,
+  .footer .footer-dev {
+    padding: 0.8rem 0.9rem !important;
+  }
+
+  .footer .footer-bottom {
+    padding: 1.1rem 0 !important;
+  }
+
+  .footer .footer-bottom-inner {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    gap: 0.45rem !important;
+    text-align: left !important;
   }
 }
 
