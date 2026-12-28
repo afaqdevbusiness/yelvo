@@ -1,0 +1,275 @@
+/* Yelvo — fast, smooth page + tap transitions (no blur, no snapshot delay) */
+
+:root {
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --page-dur: 0.22s;
+  --card-dur: 0.24s;
+  --tap-dur: 0.07s;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Offset for sticky header when scrolling to anchors */
+#categories,
+#popular,
+#about,
+#results {
+  scroll-margin-top: 5.5rem;
+}
+
+/* ============================================================
+   PAGE ENTER — fast opacity + tiny translate (GPU only)
+   ============================================================ */
+@keyframes yelvo-page-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes yelvo-hero-item-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes yelvo-card-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+main {
+  animation: yelvo-page-in var(--page-dur) var(--ease-out-expo) both;
+}
+
+/* Hero stagger — tiny delays, total under 90ms */
+.category-hero > *,
+.faq-hero > * {
+  animation: yelvo-hero-item-in 0.24s var(--ease-out-expo) both;
+}
+
+.category-hero > :nth-child(1),
+.faq-hero > :nth-child(1) { animation-delay: 0s; }
+.category-hero > :nth-child(2),
+.faq-hero > :nth-child(2) { animation-delay: 0.02s; }
+.category-hero > :nth-child(3),
+.faq-hero > :nth-child(3) { animation-delay: 0.04s; }
+.category-hero > :nth-child(4),
+.faq-hero > :nth-child(4) { animation-delay: 0.06s; }
+.category-hero > :nth-child(5),
+.faq-hero > :nth-child(5) { animation-delay: 0.08s; }
+.category-hero > :nth-child(n + 6),
+.faq-hero > :nth-child(n + 6) { animation-delay: 0.09s; }
+
+/* ============================================================
+   CARD ENTRANCE — only on fresh page enter, never on search typing
+   ============================================================ */
+.page-enter .grid > .card,
+.page-enter .grid > .cat {
+  animation: yelvo-card-in var(--card-dur) var(--ease-out-expo) both;
+}
+
+.page-enter .grid > :nth-child(1) { animation-delay: 0s; }
+.page-enter .grid > :nth-child(2) { animation-delay: 0.012s; }
+.page-enter .grid > :nth-child(3) { animation-delay: 0.024s; }
+.page-enter .grid > :nth-child(4) { animation-delay: 0.036s; }
+.page-enter .grid > :nth-child(5) { animation-delay: 0.048s; }
+.page-enter .grid > :nth-child(6) { animation-delay: 0.06s; }
+.page-enter .grid > :nth-child(n + 7) { animation-delay: 0.07s; }
+
+/* ============================================================
+   TAP / CLICK FEEDBACK — immediate, snappy
+   ============================================================ */
+.card,
+.cat,
+.btn,
+.icon-btn,
+.faq-card,
+.faq-filter,
+.dropdown-link,
+.category-back,
+.back,
+.card-cta {
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.btn,
+.icon-btn,
+.faq-filter,
+.dropdown-link,
+.category-back,
+.back,
+.faq-card {
+  overflow: hidden;
+}
+
+/* Snappy hover/release transitions for cards & buttons */
+.card,
+.cat {
+  transition:
+    transform 0.18s var(--ease-out-expo),
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease !important;
+}
+
+.btn,
+.icon-btn,
+.faq-filter,
+.dropdown-link,
+.category-back,
+.back,
+.faq-card,
+.cat-chip,
+.card-cta {
+  transition:
+    transform 0.16s var(--ease-out-expo),
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    color 0.18s ease !important;
+}
+
+.card:active,
+.cat:active {
+  transform: translateY(-1px) scale(0.985) !important;
+  transition-duration: var(--tap-dur) !important;
+}
+
+.btn:active,
+.icon-btn:active,
+.faq-filter:active,
+.dropdown-link:active,
+.category-back:active,
+.back:active,
+.faq-trigger:active {
+  transform: scale(0.97) !important;
+  transition-duration: var(--tap-dur) !important;
+}
+
+.faq-trigger:active {
+  background: rgba(245, 196, 0, 0.08);
+}
+
+/* ============================================================
+   TAP RIPPLE — solid fill, fast, no gradient repaint
+   ============================================================ */
+@keyframes yelvo-ripple {
+  0% {
+    transform: translate3d(-50%, -50%, 0) scale(0);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate3d(-50%, -50%, 0) scale(1);
+    opacity: 0;
+  }
+}
+
+.tap-ripple {
+  position: absolute;
+  left: var(--ripple-x, 50%);
+  top: var(--ripple-y, 50%);
+  width: var(--ripple-size, 160px);
+  height: var(--ripple-size, 160px);
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 6;
+  transform: translate3d(-50%, -50%, 0) scale(0);
+  background: rgba(245, 196, 0, 0.26);
+  will-change: transform, opacity;
+  animation: yelvo-ripple 0.36s ease-out forwards;
+}
+
+.about-dev-modern .tap-ripple,
+.faq-cta .tap-ripple,
+.card-cta .tap-ripple,
+.btn-ink .tap-ripple,
+.about-badge .tap-ripple {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* ============================================================
+   FAQ SMOOTHNESS
+   ============================================================ */
+.faq-card {
+  transition:
+    background 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease,
+    transform 0.16s var(--ease-out-expo) !important;
+}
+
+.faq-icon {
+  transition:
+    transform 0.28s var(--ease-out-expo),
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.faq-panel {
+  transition: grid-template-rows 0.24s var(--ease-out-expo);
+}
+
+/* ============================================================
+   FOOTER LINKS
+   ============================================================ */
+.footer a,
+.nav a {
+  transition: color 0.16s ease, transform 0.16s var(--ease-out-expo);
+}
+
+.footer a:active {
+  transform: translateX(2px) scale(0.98);
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  main,
+  .category-hero > *,
+  .faq-hero > *,
+  .page-enter .grid > .card,
+  .page-enter .grid > .cat {
+    animation: none !important;
+  }
+
+  .tap-ripple {
+    display: none !important;
+  }
+
+  .card:active,
+  .cat:active,
+  .btn:active,
+  .icon-btn:active,
+  .faq-filter:active,
+  .dropdown-link:active,
+  .category-back:active,
+  .back:active,
+  .faq-trigger:active {
+    transform: none !important;
+  }
+}
