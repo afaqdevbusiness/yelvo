@@ -5,6 +5,8 @@ import { SpeedInsights } from '@vercel/speed-insights/react'
 
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
+import ScrollToTop from './components/ScrollToTop.jsx'
+
 import HomePage from './pages/HomePage.jsx'
 import CategoriesPage from './pages/CategoriesPage.jsx'
 import PopularPage from './pages/PopularPage.jsx'
@@ -17,6 +19,7 @@ export default function App() {
 
   return (
     <>
+      <ScrollToTop />
       <Header query={query} setQuery={setQuery} />
       <Routes>
         <Route path="/" element={<HomePage query={query} setQuery={setQuery} />} />
