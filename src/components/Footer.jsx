@@ -1,8 +1,9 @@
-import React from 'react'
-import { Link } from 'react-router-dom'
-import { data } from '../data/index.js'
-import { Icon } from '../lib/icons.jsx'
-import { whatsappURL } from '../lib/utils.js'
+import React from "react"
+import { Link } from "react-router-dom"
+import { data } from "../data/index.js"
+import { legalDocs } from "../data/legal.js"
+import { Icon } from "../lib/icons.jsx"
+import { whatsappURL } from "../lib/utils.js"
 
 function Logo() {
   return (
@@ -103,9 +104,19 @@ export default function Footer() {
       </div>
 
       <div className="footer-bottom">
+        <div className="wrap footer-legal-links">
+          {legalDocs.map((doc) => (
+            <Link key={doc.slug} to={`/legal/${doc.slug}`}>
+              {doc.shortTitle}
+            </Link>
+          ))}
+          <Link to="/legal">Legal Center</Link>
+        </div>
+
         <div className="wrap footer-bottom-inner">
           <p className="footer-copy">
-            © {year} Yelvo. Developed by {data.brand.developer}, co-founder of Andro Nexa.
+            © {year} Yelvo. Developed by {data.brand.developer}, co-founder of
+            Andro Nexa.
           </p>
           <p className="footer-note">Made with care · 100% free forever</p>
         </div>
