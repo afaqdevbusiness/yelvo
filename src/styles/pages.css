@@ -1,10 +1,12 @@
 /* ============================================================
-   YELVO — PAGES.CSS (Complete + Mobile/iPad Responsive)
+   YELVO — PAGES.CSS (Complete Final Version)
    1. Standalone page spacing
    2. Subcategory filter pills
    3. Home extra sections (stats, benefits, steps, CTA)
    4. Category marquee (right → left loop)
    5. Modern Footer — ALL categories in 2 columns
+   6. Clean Search Page
+   7. Legal Center + Menu Divider/Scroll + Footer Legal Links
    ============================================================ */
 
 /* ---------- 1. Standalone page spacing ---------- */
@@ -941,21 +943,8 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .category-marquee-track {
-    animation: none !important;
-  }
-  .benefit-card,
-  .step-card,
-  .marquee-card {
-    transition: none !important;
-  }
-}
-
-
-
 /* ============================================================
-   CLEAN SEARCH PAGE — overrides all page content while searching
+   6. CLEAN SEARCH PAGE — overrides all page content while searching
    ============================================================ */
 .search-page {
   width: min(1180px, calc(100% - 28px)) !important;
@@ -1075,61 +1064,26 @@
   }
 }
 
-
-
 /* ============================================================
-   6. LEGAL CENTER + HEADER HOVER DROPDOWN + FOOTER LEGAL LINKS
+   7. LEGAL CENTER + MENU DIVIDER/SCROLL + FOOTER LEGAL LINKS
    ============================================================ */
 
-/* ---------- Header Legal pill button ---------- */
-.legal-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  height: 2.85rem;
-  padding: 0 0.95rem 0 0.55rem;
-  border-radius: 999px;
-  border: 1px solid rgba(17, 17, 17, 0.10);
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 8px 22px -12px rgba(17, 17, 17, 0.18);
-  color: var(--ink, #111111);
-  font-family: var(--font-display);
-  font-size: 0.84rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
+/* Main menu dropdown: allow scrolling when all links + legal pages are shown */
+.dropdown-nav {
+  max-height: min(80vh, 34rem);
+  overflow-y: auto;
+  scrollbar-width: thin;
 }
 
-.legal-btn-icon {
-  display: inline-grid;
-  place-items: center;
-  width: 1.55rem;
-  height: 1.55rem;
-  border-radius: 999px;
-  background: var(--ink, #111111);
-  color: var(--yellow, #f5c400);
+/* Divider inside main menu dropdown */
+.dropdown-divider {
+  height: 1px;
+  margin: 0.35rem 0.25rem;
+  background: rgba(17, 17, 17, 0.08);
   flex: none;
 }
 
-.legal-dropdown:hover .legal-btn,
-.legal-dropdown:focus-within .legal-btn {
-  background: var(--yellow, #f5c400);
-  border-color: rgba(17, 17, 17, 0.18);
-  transform: translateY(-1px);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.85),
-    0 12px 26px -12px rgba(245, 196, 0, 0.55);
-}
-
-.legal-dropdown .dropdown-nav {
-  width: 17.5rem;
-}
-
+/* Highlighted "Legal Center" entry inside menu */
 .dropdown-link-all {
   background: rgba(245, 196, 0, 0.14);
   border-color: rgba(245, 196, 0, 0.35);
@@ -1497,7 +1451,7 @@
   transform: translateX(2px) !important;
 }
 
-/* ---------- Responsive: Tablet / iPad ---------- */
+/* ---------- Responsive: Tablet / iPad for Legal ---------- */
 @media (max-width: 1023px) and (min-width: 640px) {
   .legal-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1535,26 +1489,8 @@
   }
 }
 
-/* ---------- Responsive: Mobile ---------- */
+/* ---------- Responsive: Mobile for Legal ---------- */
 @media (max-width: 639px) {
-  .legal-btn {
-    height: 2.5rem;
-    padding: 0 0.45rem;
-  }
-
-  .legal-btn-label {
-    display: none;
-  }
-
-  .legal-btn-icon {
-    width: 1.45rem;
-    height: 1.45rem;
-  }
-
-  .legal-dropdown .dropdown-nav {
-    width: min(16rem, 80vw);
-  }
-
   .legal-page {
     width: calc(100% - 20px) !important;
     padding: 1.25rem 0 3rem !important;
@@ -1591,9 +1527,14 @@
   }
 }
 
-/* Very small phones: hide header Legal pill (still reachable via menu + footer) */
-@media (max-width: 380px) {
-  .legal-dropdown {
-    display: none !important;
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .category-marquee-track {
+    animation: none !important;
+  }
+  .benefit-card,
+  .step-card,
+  .marquee-card {
+    transition: none !important;
   }
 }

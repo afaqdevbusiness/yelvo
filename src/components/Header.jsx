@@ -11,7 +11,6 @@ const links = [
   ["/popular", "Popular Websites", "Trusted sites everyone uses"],
   ["/about", "About", "Why Yelvo exists"],
   ["/faq", "FAQs", "Answers to common questions"],
-  ["/legal", "Legal Center", "Privacy, terms and policies"],
 ]
 
 export default function Header({ query, setQuery }) {
@@ -19,7 +18,7 @@ export default function Header({ query, setQuery }) {
     <header className="header">
       <div className="wrap bar top-controls">
         <div className="menu-area">
-          {/* Main menu */}
+          {/* Main menu icon dropdown */}
           <div className="menu-dropdown">
             <button
               className="icon-btn menu"
@@ -29,6 +28,7 @@ export default function Header({ query, setQuery }) {
             >
               <Icon name="menu" size={20} />
             </button>
+
             <nav id="dropdown-nav" className="dropdown-nav" aria-label="Primary">
               {links.map(([to, label, desc], i) => (
                 <Link
@@ -44,31 +44,27 @@ export default function Header({ query, setQuery }) {
                   <Icon name="right" size={16} />
                 </Link>
               ))}
-            </nav>
-          </div>
 
-          {/* Legal hover dropdown */}
-          <div className="menu-dropdown legal-dropdown">
-            <button
-              className="legal-btn"
-              type="button"
-              aria-haspopup="true"
-              aria-label="Legal pages"
-            >
-              <span className="legal-btn-icon">
-                <Icon name="security" size={15} />
-              </span>
-              <span className="legal-btn-label">Legal</span>
-            </button>
-            <nav
-              className="dropdown-nav legal-dropdown-nav"
-              aria-label="Legal policies"
-            >
+              {/* Legal section inside the same menu */}
+              <div className="dropdown-divider" />
+
+              <Link
+                className="dropdown-link dropdown-link-all"
+                style={{ "--i": links.length }}
+                to="/legal"
+              >
+                <span className="dropdown-link-text">
+                  <strong>Legal Center</strong>
+                  <span>Privacy, terms, cookies &amp; policies</span>
+                </span>
+                <Icon name="security" size={16} />
+              </Link>
+
               {legalDocs.map((doc, i) => (
                 <Link
                   key={doc.slug}
                   className="dropdown-link"
-                  style={{ "--i": i }}
+                  style={{ "--i": links.length + 1 + i }}
                   to={`/legal/${doc.slug}`}
                 >
                   <span className="dropdown-link-text">
@@ -78,21 +74,10 @@ export default function Header({ query, setQuery }) {
                   <Icon name="right" size={16} />
                 </Link>
               ))}
-              <Link
-                className="dropdown-link dropdown-link-all"
-                style={{ "--i": legalDocs.length }}
-                to="/legal"
-              >
-                <span className="dropdown-link-text">
-                  <strong>Legal Center</strong>
-                  <span>All policies in one place</span>
-                </span>
-                <Icon name="arrow" size={16} />
-              </Link>
             </nav>
           </div>
 
-          {/* WhatsApp */}
+          {/* WhatsApp button stays */}
           <a
             className="whatsapp-btn"
             href={whatsappURL()}
