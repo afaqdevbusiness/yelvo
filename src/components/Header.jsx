@@ -1,5 +1,5 @@
-import React from "react"
-import { Link } from "react-router-dom"
+import React, { useEffect, useRef, useState } from "react"
+import { Link, useLocation } from "react-router-dom"
 import { Icon } from "../lib/icons.jsx"
 import { whatsappURL } from "../lib/utils.js"
 import { legalDocs } from "../data/legal.js"
@@ -14,28 +14,91 @@ const links = [
 ]
 
 export default function Header({ query, setQuery }) {
+  const [menuPinned, setMenuPinned] = useState(false)
+  const [menuHovered, setMenuHovered] = useState(false)
+  const dropdownRef = useRef(null)
+  const location = useLocation()
+
+  const isMenuOpen = menuPinned || menuHovered
+
+  const closeMenu = () => {
+    setMenuPinned(false)
+    setMenuHovered(false)
+  }
+
+  // Close when navigating to another page
+  useEffect(() => {
+    closeMenu()
+  }, [location.pathname])
+
+  // Close when clicking/tapping outside or pressing Escape
+  useEffect(() => {
+    if (!isMenuOpen) return
+
+    const handleOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        closeMenu()
+      }
+    }
+
+    const handleKey = (event) => {
+      if (event.key === "Escape") closeMenu()
+    }
+
+    document.addEventListener("pointerdown", handleOutside)
+    document.addEventListener("keydown", handleKey)
+
+    return () => {
+      document.removeEventListener("pointerdown", handleOutside)
+      document.removeEventListener("keydown", handleKey)
+    }
+  }, [isMenuOpen])
+
+  const handleMenuButtonClick = (event) => {
+    event.stopPropagation()
+    setMenuPinned((prev) => {
+      const next = !prev
+      if (!next) setMenuHovered(false)
+      return next
+    })
+  }
+
   return (
     <header className="header">
       <div className="wrap bar top-controls">
         <div className="menu-area">
-          {/* Main menu icon dropdown */}
-          <div className="menu-dropdown">
+          <div
+            ref={dropdownRef}
+            className={`menu-dropdown${isMenuOpen ? " is-open" : ""}`}
+            onMouseEnter={() => setMenuHovered(true)}
+            onMouseLeave={() => {
+              // If pinned by tap/click, stay open. Otherwise reverse/close.
+              if (!menuPinned) setMenuHovered(false)
+            }}
+          >
             <button
               className="icon-btn menu"
               type="button"
               aria-haspopup="true"
+              aria-expanded={isMenuOpen}
               aria-label="Navigation menu"
+              onClick={handleMenuButtonClick}
             >
-              <Icon name="menu" size={20} />
+              <Icon name={isMenuOpen ? "x" : "menu"} size={20} />
             </button>
 
-            <nav id="dropdown-nav" className="dropdown-nav" aria-label="Primary">
+            <nav
+              id="dropdown-nav"
+              className={`dropdown-nav${isMenuOpen ? " is-open" : ""}`}
+              aria-label="Primary"
+            >
               {links.map(([to, label, desc], i) => (
                 <Link
                   key={to}
                   className="dropdown-link"
                   style={{ "--i": i }}
                   to={to}
+                  onClick={closeMenu}
                 >
                   <span className="dropdown-link-text">
                     <strong>{label}</strong>
@@ -45,13 +108,13 @@ export default function Header({ query, setQuery }) {
                 </Link>
               ))}
 
-              {/* Legal section inside the same menu */}
               <div className="dropdown-divider" />
 
               <Link
                 className="dropdown-link dropdown-link-all"
                 style={{ "--i": links.length }}
                 to="/legal"
+                onClick={closeMenu}
               >
                 <span className="dropdown-link-text">
                   <strong>Legal Center</strong>
@@ -66,6 +129,7 @@ export default function Header({ query, setQuery }) {
                   className="dropdown-link"
                   style={{ "--i": links.length + 1 + i }}
                   to={`/legal/${doc.slug}`}
+                  onClick={closeMenu}
                 >
                   <span className="dropdown-link-text">
                     <strong>{doc.title}</strong>
@@ -77,7 +141,6 @@ export default function Header({ query, setQuery }) {
             </nav>
           </div>
 
-          {/* WhatsApp button stays */}
           <a
             className="whatsapp-btn"
             href={whatsappURL()}

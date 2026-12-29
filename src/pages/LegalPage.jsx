@@ -2,7 +2,6 @@ import React, { useEffect, useMemo } from "react"
 import { Link, useParams } from "react-router-dom"
 import { legalDocs, LEGAL_UPDATED } from "../data/legal.js"
 import { Icon } from "../lib/icons.jsx"
-import { whatsappURL } from "../lib/utils.js"
 
 function readingTime(doc) {
   const words = doc.sections.reduce((acc, section) => {
@@ -10,35 +9,11 @@ function readingTime(doc) {
       section.heading,
       ...(section.paragraphs || []),
       ...(section.list || []),
-      section.note || ""
+      section.note || "",
     ].join(" ")
     return acc + text.trim().split(/\s+/).filter(Boolean).length
   }, 0)
   return Math.max(1, Math.ceil(words / 200))
-}
-
-function LegalCta() {
-  return (
-    <section className="faq-cta legal-cta">
-      <div className="faq-cta-copy">
-        <span className="kicker">Questions?</span>
-        <h2>Need clarification or a listing removed?</h2>
-      </div>
-      <div className="faq-cta-actions">
-        <a
-          className="btn btn-ink"
-          href={whatsappURL()}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Ask on WhatsApp
-        </a>
-        <Link className="btn btn-ghost" to="/legal">
-          All legal pages
-        </Link>
-      </div>
-    </section>
-  )
 }
 
 function LegalHub() {
@@ -61,11 +36,7 @@ function LegalHub() {
 
       <div className="legal-grid">
         {legalDocs.map((doc) => (
-          <Link
-            key={doc.slug}
-            className="legal-card"
-            to={`/legal/${doc.slug}`}
-          >
+          <Link key={doc.slug} className="legal-card" to={`/legal/${doc.slug}`}>
             <div className="legal-card-top">
               <span className="tile">
                 <Icon name={doc.icon} size={22} />
@@ -83,14 +54,6 @@ function LegalHub() {
           </Link>
         ))}
       </div>
-
-      <p className="legal-hub-note">
-        By using Yelvo, you agree to our{" "}
-        <Link to="/legal/terms">Terms of Use</Link> and acknowledge our{" "}
-        <Link to="/legal/privacy">Privacy Policy</Link>.
-      </p>
-
-      <LegalCta />
     </main>
   )
 }
@@ -169,11 +132,7 @@ function LegalDocument({ doc }) {
 
         <article className="legal-doc">
           {doc.sections.map((section) => (
-            <section
-              key={section.id}
-              id={section.id}
-              className="legal-section"
-            >
+            <section key={section.id} id={section.id} className="legal-section">
               <h2>{section.heading}</h2>
               {section.paragraphs?.map((p, i) => (
                 <p key={i}>{p}</p>
@@ -210,10 +169,7 @@ function LegalDocument({ doc }) {
             <span />
           )}
           {next ? (
-            <Link
-              className="legal-nav-card is-next"
-              to={`/legal/${next.slug}`}
-            >
+            <Link className="legal-nav-card is-next" to={`/legal/${next.slug}`}>
               <span>Next policy</span>
               <strong>{next.title}</strong>
             </Link>
@@ -222,8 +178,6 @@ function LegalDocument({ doc }) {
           )}
         </div>
       )}
-
-      <LegalCta />
     </main>
   )
 }
@@ -236,9 +190,7 @@ export default function LegalPage() {
   )
 
   useEffect(() => {
-    document.title = doc
-      ? `${doc.title} — Yelvo`
-      : "Legal & Policies — Yelvo"
+    document.title = doc ? `${doc.title} — Yelvo` : "Legal & Policies — Yelvo"
   }, [doc])
 
   if (!slug) return <LegalHub />
