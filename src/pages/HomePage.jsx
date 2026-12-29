@@ -1,10 +1,8 @@
 import React, { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { data } from '../data/index.js'
-import { search } from '../lib/utils.js'
 import { Icon } from '../lib/icons.jsx'
 import Field from '../components/Field.jsx'
-import SiteCard from '../components/SiteCard.jsx'
 import CategoryMarquee from '../components/CategoryMarquee.jsx'
 
 function KineticHero({ text }) {
@@ -32,8 +30,6 @@ export default function HomePage({ query, setQuery }) {
     document.title = 'Yelvo — Every website you need'
   }, [])
 
-  const trimmed = query.trim()
-  const results = trimmed ? search(trimmed) : []
   const totalSites = data.websites.length
 
   return (
@@ -71,45 +67,6 @@ export default function HomePage({ query, setQuery }) {
       </section>
 
       <CategoryMarquee />
-
-      <div id="results-slot">
-        {trimmed && (
-          <section className="section" id="results" aria-live="polite">
-            <div className="results-head">
-              <div>
-                <h2>Search results</h2>
-                <p className="small muted" style={{ marginTop: '0.35rem' }}>
-                  <strong>{results.length}</strong>{' '}
-                  {results.length === 1 ? 'website' : 'websites'} for “
-                  {trimmed}”
-                </p>
-              </div>
-              <button
-                className="btn btn-ghost"
-                type="button"
-                onClick={() => setQuery('')}
-              >
-                Clear
-              </button>
-            </div>
-            {results.length > 0 ? (
-              <div className="grid three">
-                {results.map((site) => (
-                  <SiteCard key={site.url} site={site} />
-                ))}
-              </div>
-            ) : (
-              <div className="empty">
-                <h3>No websites found</h3>
-                <p>
-                  Nothing matches “{trimmed}”. Try jobs, AI, tools, or a website
-                  name.
-                </p>
-              </div>
-            )}
-          </section>
-        )}
-      </div>
 
       <section className="wrap section home-section" id="yelvo-stats">
         <div className="stat-band">

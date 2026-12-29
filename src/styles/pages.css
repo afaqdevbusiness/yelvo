@@ -951,3 +951,126 @@
     transition: none !important;
   }
 }
+
+
+
+/* ============================================================
+   CLEAN SEARCH PAGE — overrides all page content while searching
+   ============================================================ */
+.search-page {
+  width: min(1180px, calc(100% - 28px)) !important;
+  max-width: 1180px !important;
+  margin-inline: auto !important;
+  padding: 2rem 0 4rem !important;
+  min-height: 65vh;
+}
+
+.search-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0.5rem 0 2rem;
+}
+
+.search-giant {
+  font-family: var(--font-poster) !important;
+  font-weight: 400 !important;
+  text-transform: uppercase;
+  font-size: clamp(2.2rem, 6vw, 4.8rem) !important;
+  line-height: 1.02 !important;
+  letter-spacing: 0.012em !important;
+  margin: 0.45rem auto 1.1rem !important;
+  color: var(--ink, #111111);
+}
+
+.search-field-wrap {
+  width: 100%;
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+.search-field-wrap .field {
+  margin-top: 0 !important;
+  height: 3.5rem;
+  border-radius: 999px !important;
+  padding: 0 1.1rem;
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid rgba(17, 17, 17, 0.10) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 12px 30px -16px rgba(17, 17, 17, 0.20) !important;
+}
+
+.search-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.15rem;
+}
+
+.search-meta-row .category-meta {
+  margin: 0 !important;
+}
+
+.search-clear-btn {
+  height: auto;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.84rem;
+}
+
+.search-hint,
+.search-limit-note {
+  margin: 0.75rem auto 0;
+  font-size: 0.84rem;
+  color: var(--muted, #5c5c56);
+  text-align: center;
+}
+
+.search-body {
+  margin-top: 0.5rem;
+}
+
+/* Centered clean results grid: 1-2 cards sit centered, never stuck left */
+.search-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 340px));
+  justify-content: center;
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.search-grid.is-centered-single {
+  grid-template-columns: minmax(0, 380px);
+  justify-content: center;
+  margin-inline: auto;
+}
+
+.search-page .card.modern-card {
+  width: 100%;
+}
+
+.search-empty {
+  max-width: 34rem;
+  margin: 1rem auto 0;
+}
+
+@media (max-width: 639px) {
+  .search-page {
+    width: calc(100% - 20px) !important;
+    padding: 1.25rem 0 3rem !important;
+  }
+
+  .search-field-wrap .field {
+    height: 3.1rem;
+  }
+
+  .search-grid,
+  .search-grid.is-centered-single {
+    grid-template-columns: 1fr;
+    max-width: 26rem;
+    margin-inline: auto;
+  }
+}

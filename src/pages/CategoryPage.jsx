@@ -1,18 +1,16 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { data } from '../data/index.js'
-import { getSubcategoriesFor, matches } from '../lib/utils.js'
+import { getSubcategoriesFor } from '../lib/utils.js'
 import { Icon } from '../lib/icons.jsx'
 import Field from '../components/Field.jsx'
 import SiteCard from '../components/SiteCard.jsx'
 
-export default function CategoryPage() {
+export default function CategoryPage({ setQuery }) {
   const { slug } = useParams()
-  const [localQuery, setLocalQuery] = useState('')
   const [subFilter, setSubFilter] = useState('all')
 
   useEffect(() => {
-    setLocalQuery('')
     setSubFilter('all')
   }, [slug])
 
@@ -31,12 +29,11 @@ export default function CategoryPage() {
 
   const results = useMemo(
     () =>
-      allSites.filter((site) => {
-        const subOk =
+      allSites.filter(
+        (site) =>
           !subFilter || subFilter === 'all' || site.subcategory === subFilter
-        return subOk && matches(site, localQuery)
-      }),
-    [allSites, subFilter, localQuery]
+      ),
+    [allSites, subFilter]
   )
 
   if (!item) {
@@ -76,10 +73,12 @@ export default function CategoryPage() {
         <div className="category-search-wrap">
           <Field
             id="category-search"
-            value={localQuery}
-            onChange={setLocalQuery}
-            placeholder={`Search in ${item.name}`}
-            label={`Search within ${item.name}`}
+            value=""
+            onChange={(val) => {
+              if (val.trim()) setQuery(val)
+            }}
+            placeholder={`Search in ${item.name} or anywhere...`}
+            label="Search websites"
           />
         </div>
 
@@ -117,21 +116,7 @@ export default function CategoryPage() {
         ) : (
           <div className="empty">
             <h3>No websites found</h3>
-            <p>
-              {localQuery.trim()
-                ? `Nothing in ${item.name} matches “${localQuery.trim()}”.`
-                : `No websites in ${item.name} yet.`}
-            </p>
-            {localQuery.trim() && (
-              <button
-                className="btn btn-ink"
-                style={{ marginTop: '1rem' }}
-                type="button"
-                onClick={() => setLocalQuery('')}
-              >
-                Clear search
-              </button>
-            )}
+            <p>No websites in {item.name} for this filter.</p>
           </div>
         )}
       </div>
